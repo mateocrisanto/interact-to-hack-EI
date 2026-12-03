@@ -10,7 +10,7 @@
 - [`docs/prd/interact2hack.md`](docs/prd/interact2hack.md): PRD actualizado con las decisiones D1–D5 y sus puntos abiertos.
 - [`docs/diseno/BRIEF.md`](docs/diseno/BRIEF.md), [`docs/diseno/referencias/`](docs/diseno/referencias/) y [`docs/diseno/brand-board.html`](docs/diseno/brand-board.html): propuesta visual y referencias del evento 2026.
 - [`DESIGN.md`](DESIGN.md): instrucciones visuales para el agente.
-- [`demo-app/`](demo-app/): demo Expo con mapa esquemático, registro abierto de grupos y flujos D1–D5 de administración, mentoría y perfil grupal.
+- [`demo-app/`](demo-app/): demo Expo con mapa esquemático, cuentas de participantes, registro y revisión administrativa de grupos, y flujos D1–D5.
 
 ## Abrir el brand board
 
@@ -41,9 +41,9 @@ Abre `docs/diseno/brand-board.html` directamente en un navegador moderno. El log
    npx expo start
    ```
 
-   Escanea el QR de Expo Go con un dispositivo conectado a la misma red. En la pantalla Registro se muestra otro QR para compartir el acceso al formulario. Si se escanea desde otro dispositivo, establece `EXPO_PUBLIC_REGISTRATION_URL` en `.env.local` con una URL accesible desde ese dispositivo (IP de la red local durante desarrollo o URL pública desplegada) y reinicia Expo.
+   Escanea el QR de Expo Go con un dispositivo conectado a la misma red. El registro de grupos ya no usa QR: la persona encargada inicia sesión o crea una cuenta de participante y completa el formulario.
 
-La demo implementa D1–D5: administración autenticada, registro de grupos, ayuda de mentores y consulta del perfil de grupo. D5 muestra el ID grupal, nombre del grupo, encargado e integrantes; no crea identificadores individuales ni QR personales. El ID permite acceder al perfil y a las conversaciones/citas del grupo, así que compártelo solo con sus integrantes.
+La demo implementa D1–D5: administración autenticada, cuentas de participantes, registro y revisión de grupos, ayuda de mentores y perfil grupal. Cada registro queda pendiente hasta que administración lo verifique o lo rechace. El encargado ve el estado actualizado dentro de su perfil; al rechazar, se ocultan los nombres y se conserva solo el estado mínimo del trámite. El ID grupal también permite a integrantes vincular su cuenta y acceder a las conversaciones/citas; compártelo solo con el grupo.
 
 Para habilitar D4, además de los proveedores de Authentication indicados arriba, crea por cada mentor un usuario Email/Password y el documento `mentorAccounts/{uid}` con `{ "mentorId": "<id del mentor en events/i2h2027>" }`. El documento lo administra la organización desde Firebase Console; el cliente no puede otorgarse el rol. Consulta los detalles en `demo-app/README.md`. La operación de horarios y el uso del identificador de grupo son decisiones de implementación aprobadas para esta demo, aún sujetas a confirmación del cliente.
 

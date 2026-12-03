@@ -1,5 +1,4 @@
-import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
-import { signInAnonymously } from 'firebase/auth';
+import { collection, doc, runTransaction, serverTimestamp } from 'firebase/firestore';
 import { auth, firebaseConfigured, firestore } from './firebase';
 
 export type GroupRegistrationInput = {
@@ -26,11 +25,29 @@ export async function registerGroup(
     };
   }
 
-  const user = auth.currentUser ?? (await signInAnonymously(auth)).user;
-  const registration = await addDoc(collection(firestore, 'groups'), {
-    ...input,
-    ownerUid: user.uid,
-    createdAt: serverTimestamp(),
+  const user = auth.currentUser;
+  if (user === null || user.isAnonymous) {
+    throw new Error('Inicia sesión con una cuenta de participante antes de registrar un grupo.');
+  }
+
+  const registration = doc(collection(firestore, 'groups'));
+  const groupAccess = doc(firestore, 'groupAccess', user.uid);
+  await runTransaction(firestore, async (transaction) => {
+    const accessSnapshot = await transaction.get(groupAccess);
+    if (accessSnapshot.exists()) {
+      throw new Error('Esta cuenta ya está vinculada a un grupo.');
+    }
+
+    transaction.set(registration, {
+      ...input,
+      ownerUid: user.uid,
+      status: 'pending',
+      createdAt: serverTimestamp(),
+    });
+    transaction.set(groupAccess, {
+      groupId: registration.id,
+      createdAt: serverTimestamp(),
+    });
   });
 
   return {

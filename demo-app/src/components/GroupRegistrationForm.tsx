@@ -71,7 +71,7 @@ export function GroupRegistrationForm() {
     <View style={styles.container}>
       {receipt ? (
         <Card accent>
-          <Heading>Grupo registrado</Heading>
+          <Heading>{receipt.persisted ? 'Registro enviado' : 'Grupo registrado en modo demo'}</Heading>
           <Body>{receipt.groupName}</Body>
           <Body muted>Identificador del grupo</Body>
           <Text selectable style={styles.groupId}>
@@ -79,14 +79,16 @@ export function GroupRegistrationForm() {
           </Text>
           <Body muted>
             {receipt.persisted
-              ? 'El registro se guardó en Firestore.'
+              ? 'El grupo quedó pendiente de verificación. Comparte el identificador con quienes deban vincular su cuenta.'
               : 'Modo demo: el registro solo se conservó en esta pantalla.'}
           </Body>
-          <AppButton label="Registrar otro grupo" onPress={startAnotherRegistration} variant="secondary" />
+          {!receipt.persisted ? (
+            <AppButton label="Registrar otro grupo" onPress={startAnotherRegistration} variant="secondary" />
+          ) : null}
         </Card>
       ) : (
         <>
-          <Body muted>Los grupos se forman fuera de la app. El encargado registra el grupo aquí.</Body>
+          <Body muted>La persona encargada registra el grupo y los nombres de sus integrantes.</Body>
           <Field
             label="Nombre del grupo"
             onChangeText={setGroupName}

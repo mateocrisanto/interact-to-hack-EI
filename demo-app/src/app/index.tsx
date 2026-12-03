@@ -19,7 +19,12 @@ export default function SplashScreen() {
         <Body muted>Campus Cumbayá · Universidad San Francisco de Quito</Body>
         <Label tone="lime">NOOBY · ASSET ORIGINAL PENDIENTE</Label>
         <Body muted>Esta demo no sustituye ni redibuja la mascota del cliente.</Body>
-        <AppButton label="Continuar a la demo" onPress={() => router.push('/registro')} />
+        <AppButton label="Acceso de participantes" onPress={() => router.push('/perfil')} />
+        <AppButton
+          label="Registrar un grupo"
+          onPress={() => router.push('/registro')}
+          variant="secondary"
+        />
         <AppButton
           label="Acceso de administración"
           onPress={() => router.push('/admin' as Href)}

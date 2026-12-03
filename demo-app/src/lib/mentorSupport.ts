@@ -16,7 +16,6 @@ import {
 } from 'firebase/firestore';
 import {
   signInAnonymously,
-  signOut,
   type User,
 } from 'firebase/auth';
 import { auth, firebaseConfigured, firestore } from './firebase';
@@ -62,13 +61,9 @@ function requireFirebase() {
   return { currentAuth: auth, database: firestore };
 }
 
-async function getAnonymousUser(): Promise<User> {
+async function getGroupUser(): Promise<User> {
   const { currentAuth } = requireFirebase();
-  if (currentAuth.currentUser?.isAnonymous) return currentAuth.currentUser;
-
-  if (currentAuth.currentUser !== null) {
-    await signOut(currentAuth);
-  }
+  if (currentAuth.currentUser !== null) return currentAuth.currentUser;
   return (await signInAnonymously(currentAuth)).user;
 }
 
@@ -79,19 +74,16 @@ export async function connectGroupForMentorHelp(groupId: string): Promise<void> 
   }
 
   const { database } = requireFirebase();
-  let user = await getAnonymousUser();
-  let accessRef = doc(database, 'groupAccess', user.uid);
-  let accessSnapshot = await getDoc(accessRef);
+  const user = await getGroupUser();
+  const accessRef = doc(database, 'groupAccess', user.uid);
+  const accessSnapshot = await getDoc(accessRef);
 
-  if (accessSnapshot.exists() && accessSnapshot.data().groupId !== cleanGroupId) {
-    const { currentAuth } = requireFirebase();
-    await signOut(currentAuth);
-    user = (await signInAnonymously(currentAuth)).user;
-    accessRef = doc(database, 'groupAccess', user.uid);
-    accessSnapshot = await getDoc(accessRef);
+  if (accessSnapshot.exists()) {
+    if (accessSnapshot.data().groupId !== cleanGroupId) {
+      throw new Error('Esta cuenta ya está vinculada a otro grupo.');
+    }
+    return;
   }
-
-  if (accessSnapshot.exists()) return;
 
   await setDoc(accessRef, {
     groupId: cleanGroupId,
@@ -247,7 +239,7 @@ export async function createAppointmentRequest(
 ): Promise<void> {
   const { currentAuth, database } = requireFirebase();
   const user = currentAuth.currentUser;
-  if (user === null || !user.isAnonymous) {
+  if (user === null) {
     throw new Error('Vuelve a validar el identificador de grupo antes de pedir la cita.');
   }
 
@@ -298,7 +290,7 @@ export async function createMentorConversation(
 ): Promise<string> {
   const { currentAuth, database } = requireFirebase();
   const user = currentAuth.currentUser;
-  if (user === null || !user.isAnonymous) {
+  if (user === null) {
     throw new Error('Vuelve a validar el identificador de grupo antes de abrir el chat.');
   }
 

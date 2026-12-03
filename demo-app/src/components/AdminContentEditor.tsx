@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { AppButton, Body, Card, Field, Heading, Label, StateMessage } from './ui';
-import { GroupRegistrationForm } from './GroupRegistrationForm';
+import { GroupReviewQueue } from './GroupReviewQueue';
 import type { Activity, ActivityState, Announcement, Challenge, EventContent } from '../lib/content';
 import { theme } from '../theme';
 
@@ -18,7 +18,7 @@ const tabs: { id: EditorTab; label: string }[] = [
   { id: 'agenda', label: 'Agenda' },
   { id: 'challenges', label: 'Retos' },
   { id: 'announcements', label: 'Anuncios' },
-  { id: 'groups', label: 'Registrar grupo' },
+  { id: 'groups', label: 'Grupos' },
 ];
 
 export function AdminContentEditor(props: Props) {
@@ -83,10 +83,7 @@ export function AdminContentEditor(props: Props) {
       ) : activeTab === 'announcements' ? (
         <AnnouncementEditor items={props.content.announcements} onSave={props.onSaveAnnouncements} />
       ) : (
-        <Card>
-          <Heading>Registrar grupo preformado</Heading>
-          <GroupRegistrationForm />
-        </Card>
+        <GroupReviewQueue />
       )}
     </View>
   );

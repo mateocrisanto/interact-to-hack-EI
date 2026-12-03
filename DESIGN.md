@@ -120,15 +120,15 @@ Todos los controles deben tener una etiqueta accesible, foco visible, área toca
 | Sección | Componentes y contenido |
 | --- | --- |
 | Splash | Logo original, título del evento y CTA. No mostrar un dibujo sustituto de Nooby; integrar la mascota original cuando se entregue. |
-| Registro | Permitir acceso mediante enlace o QR y registrar grupos formados fuera de la app por su encargado o un administrador. La demo recoge nombre de grupo, encargado e integrantes, y muestra un identificador al guardar; no usar datos personales reales hasta confirmar política y retención. |
+| Registro | Pedir acceso con una cuenta participante Email/Password y permitir que la persona encargada registre un grupo preformado. Mostrar su ID y estado «Pendiente de verificación»; no presentar el registro como aprobado. No mostrar ni generar un QR de registro. |
 | Agenda | Encabezado, EstadoConexion y TarjetaActividad. La vista de administrador dentro de la app permite cargar y editar la agenda; el contenido de muestra se marca y los horarios oficiales siguen pendientes. |
 | Retos | Encabezado, EstadoConexion y TarjetaReto. La vista de administrador dentro de la app permite cargar y editar retos; reglas y fechas no se inventan. |
 | Mapa | Mapa esquemático interactivo con cinco puntos seleccionables: entrada principal, Hall principal, Teatro Casa Blanca, Salón Azul y Edificio Hayek. Las posiciones son ilustrativas, no a escala ni verificadas; no presentarlas como rutas de navegación. |
 | Auspiciantes y mentores | Encabezado y TarjetaAliado. El panel del mentor permite ingresar el ID grupal, elegir un horario publicado o abrir un chat en tiempo real. La bandeja autenticada del mentor publica horarios, confirma/rechaza citas y responde chats. No ofrecer contacto con auspiciantes como función confirmada. |
 | Anuncios | Encabezado, EstadoConexion y TarjetaAnuncio. La vista de administrador dentro de la app permite cargar y editar anuncios; no simular notificaciones push. |
-| Perfil | Pedir el ID grupal y mostrar el ID, nombre del grupo, encargado e integrantes registrados. No asignar identificadores personales ni generar QR individuales. El ID es una credencial compartida; indicarlo antes de consultar el perfil. |
+| Perfil | Permitir crear cuenta e iniciar sesión, vincular una cuenta al grupo con su ID y mostrar el estado de revisión. Mostrar nombres solo si está pendiente o verificado; al rechazar, mostrar el resultado sin recuperar datos personales. El ID es una credencial compartida; no asignar IDs individuales ni generar QR. |
 
-La vista de administrador y la bandeja de mentores son accesos dentro de la app, no secciones públicas adicionales. El panel administrativo muestra conteos de agenda, retos y anuncios y organiza la edición en pestañas accesibles; los cambios se publican al guardar. La demo exige cuentas vinculadas a roles de Firebase; la matriz definitiva de permisos debe aprobarse con la organización.
+La vista de administrador y la bandeja de mentores son accesos dentro de la app, no secciones públicas adicionales. El panel administrativo muestra conteos de agenda, retos y anuncios, permite revisar grupos y organiza la edición en pestañas accesibles; los cambios se publican al guardar. Las notificaciones sobre el estado del grupo aparecen en el perfil; no simules email ni push.
 
 ## 5. Logo y Nooby
 
