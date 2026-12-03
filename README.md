@@ -10,7 +10,7 @@
 - [`docs/prd/interact2hack.md`](docs/prd/interact2hack.md): PRD actualizado con las decisiones D1–D5 y sus puntos abiertos.
 - [`docs/diseno/BRIEF.md`](docs/diseno/BRIEF.md), [`docs/diseno/referencias/`](docs/diseno/referencias/) y [`docs/diseno/brand-board.html`](docs/diseno/brand-board.html): propuesta visual y referencias del evento 2026.
 - [`DESIGN.md`](DESIGN.md): instrucciones visuales para el agente.
-- [`demo-app/`](demo-app/): demo Expo con mapa esquemático de la USFQ, registro abierto de grupos y administración de agenda, retos y anuncios.
+- [`demo-app/`](demo-app/): demo Expo con mapa esquemático, registro abierto de grupos y flujos D1–D4 de administración y mentoría.
 
 ## Abrir el brand board
 
@@ -43,7 +43,9 @@ Abre `docs/diseno/brand-board.html` directamente en un navegador moderno. El log
 
    Escanea el QR de Expo Go con un dispositivo conectado a la misma red. En la pantalla Registro se muestra otro QR para compartir el acceso al formulario. Si se escanea desde otro dispositivo, establece `EXPO_PUBLIC_REGISTRATION_URL` en `.env.local` con una URL accesible desde ese dispositivo (IP de la red local durante desarrollo o URL pública desplegada) y reinicia Expo.
 
-La demo implementa D1–D3: administración autenticada de agenda, retos y anuncios; acceso abierto al registro por enlace/QR; y registro de grupos preformados con identificador grupal. El registro conectado guarda los nombres introducidos en Firestore. No uses datos personales reales hasta que la organización confirme finalidad, permisos, retención y eliminación. D4–D5 no están implementados en esta demo.
+La demo implementa D1–D4: administración autenticada de agenda, retos y anuncios; acceso al registro por enlace/QR; registro de grupos; y solicitudes de cita/chat con mentores. En D4 el participante usa el identificador de grupo; el mentor publica horarios y confirma o rechaza solicitudes desde su bandeja. Los chats son en tiempo real. No se piden nombres ni datos de contacto en D4. No compartas el identificador grupal fuera del equipo. D5 (perfil de grupo) no está implementado.
+
+Para habilitar D4, además de los proveedores de Authentication indicados arriba, crea por cada mentor un usuario Email/Password y el documento `mentorAccounts/{uid}` con `{ "mentorId": "<id del mentor en events/i2h2027>" }`. El documento lo administra la organización desde Firebase Console; el cliente no puede otorgarse el rol. Consulta los detalles en `demo-app/README.md`. La operación de horarios y el uso del identificador de grupo son decisiones de implementación aprobadas para esta demo, aún sujetas a confirmación del cliente.
 
 ## Uso de IA y estado de revisión
 

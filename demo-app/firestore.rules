@@ -10,6 +10,18 @@ service cloud.firestore {
         exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
 
+    function isMentorFor(mentorId) {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/mentorAccounts/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/mentorAccounts/$(request.auth.uid)).data.mentorId == mentorId;
+    }
+
+    function hasGroupAccess(groupId) {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/groupAccess/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/groupAccess/$(request.auth.uid)).data.groupId == groupId;
+    }
+
     function validEvent(data) {
       return data.keys().hasOnly([
           'agenda',
@@ -82,6 +94,66 @@ service cloud.firestore {
         data.createdAt == request.time;
     }
 
+    function validMentorSlot(data) {
+      return data.keys().hasOnly([
+          'mentorId',
+          'startsAt',
+          'location',
+          'status',
+          'requestGroupId',
+          'requestUid'
+        ]) &&
+        data.keys().hasAll([
+          'mentorId',
+          'startsAt',
+          'location',
+          'status',
+          'requestGroupId',
+          'requestUid'
+        ]) &&
+        data.mentorId is string &&
+        data.mentorId.size() > 0 &&
+        data.mentorId.size() <= 80 &&
+        data.startsAt is timestamp &&
+        data.location is string &&
+        data.location.size() >= 1 &&
+        data.location.size() <= 120;
+    }
+
+    function validAppointment(data) {
+      return data.keys().hasOnly([
+          'slotId',
+          'mentorId',
+          'groupId',
+          'requesterUid',
+          'startsAt',
+          'location',
+          'status',
+          'createdAt',
+          'resolvedAt'
+        ]) &&
+        data.keys().hasAll([
+          'slotId',
+          'mentorId',
+          'groupId',
+          'requesterUid',
+          'startsAt',
+          'location',
+          'status',
+          'createdAt'
+        ]) &&
+        data.slotId is string &&
+        data.mentorId is string &&
+        data.groupId is string &&
+        data.requesterUid is string &&
+        data.startsAt is timestamp &&
+        data.location is string &&
+        data.location.size() >= 1 &&
+        data.location.size() <= 120 &&
+        data.createdAt is timestamp &&
+        data.status in ['pending', 'confirmed', 'declined'];
+    }
+
     match /events/i2h2027 {
       allow read: if true;
       allow create: if isAdmin() && validEvent(request.resource.data);
@@ -92,6 +164,206 @@ service cloud.firestore {
     match /admins/{uid} {
       allow get: if signedIn() && request.auth.uid == uid;
       allow list, create, update, delete: if false;
+    }
+
+    match /mentorAccounts/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    match /groupAccess/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list: if false;
+      allow create: if signedIn() &&
+        request.auth.uid == uid &&
+        request.auth.token.firebase.sign_in_provider == 'anonymous' &&
+        request.resource.data.keys().hasOnly(['groupId', 'createdAt']) &&
+        request.resource.data.keys().hasAll(['groupId', 'createdAt']) &&
+        request.resource.data.groupId is string &&
+        request.resource.data.groupId.matches('^[A-Za-z0-9_-]{1,128}$') &&
+        exists(/databases/$(database)/documents/groups/$(request.resource.data.groupId)) &&
+        request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    match /mentorSlots/{slotId} {
+      allow get, list: if resource.data.status == 'available' ||
+        isMentorFor(resource.data.mentorId);
+      allow create: if isMentorFor(request.resource.data.mentorId) &&
+        validMentorSlot(request.resource.data) &&
+        request.resource.data.status == 'available' &&
+        request.resource.data.startsAt > request.time &&
+        request.resource.data.requestGroupId == null &&
+        request.resource.data.requestUid == null;
+      allow update: if
+        (
+          isMentorFor(resource.data.mentorId) &&
+          request.resource.data.mentorId == resource.data.mentorId &&
+          validMentorSlot(request.resource.data) &&
+          (
+            (
+              resource.data.status == 'available' &&
+              request.resource.data.status == 'available' &&
+              request.resource.data.startsAt > request.time &&
+              request.resource.data.requestGroupId == null &&
+              request.resource.data.requestUid == null
+            ) ||
+            (
+              resource.data.status == 'pending' &&
+              request.resource.data.status in ['available', 'confirmed'] &&
+              request.resource.data.startsAt == resource.data.startsAt &&
+              request.resource.data.location == resource.data.location &&
+              request.resource.data.requestGroupId ==
+                (request.resource.data.status == 'confirmed' ? resource.data.requestGroupId : null) &&
+              request.resource.data.requestUid ==
+                (request.resource.data.status == 'confirmed' ? resource.data.requestUid : null) &&
+              getAfter(/databases/$(database)/documents/appointments/$(slotId)).data.status ==
+                (request.resource.data.status == 'confirmed' ? 'confirmed' : 'declined') &&
+              getAfter(/databases/$(database)/documents/appointments/$(slotId)).data.groupId ==
+                resource.data.requestGroupId &&
+              getAfter(/databases/$(database)/documents/appointments/$(slotId)).data.startsAt ==
+                resource.data.startsAt &&
+              getAfter(/databases/$(database)/documents/appointments/$(slotId)).data.location ==
+                resource.data.location
+            )
+          )
+        ) ||
+        (
+          resource.data.status == 'available' &&
+          request.resource.data.status == 'pending' &&
+          validMentorSlot(request.resource.data) &&
+          request.resource.data.mentorId == resource.data.mentorId &&
+          request.resource.data.startsAt == resource.data.startsAt &&
+          request.resource.data.location == resource.data.location &&
+          request.resource.data.requestGroupId is string &&
+          request.resource.data.requestUid == request.auth.uid &&
+          hasGroupAccess(request.resource.data.requestGroupId) &&
+          existsAfter(/databases/$(database)/documents/appointments/$(slotId)) &&
+          getAfter(/databases/$(database)/documents/appointments/$(slotId)).data.slotId == slotId &&
+          getAfter(/databases/$(database)/documents/appointments/$(slotId)).data.mentorId ==
+            resource.data.mentorId &&
+          getAfter(/databases/$(database)/documents/appointments/$(slotId)).data.groupId ==
+            request.resource.data.requestGroupId &&
+          getAfter(/databases/$(database)/documents/appointments/$(slotId)).data.requesterUid ==
+            request.auth.uid &&
+          getAfter(/databases/$(database)/documents/appointments/$(slotId)).data.status == 'pending' &&
+          getAfter(/databases/$(database)/documents/appointments/$(slotId)).data.startsAt ==
+            request.resource.data.startsAt &&
+          getAfter(/databases/$(database)/documents/appointments/$(slotId)).data.location ==
+            request.resource.data.location
+        );
+      allow delete: if isMentorFor(resource.data.mentorId) &&
+        resource.data.status == 'available';
+    }
+
+    match /appointments/{slotId} {
+      allow get: if (signedIn() &&
+          !exists(/databases/$(database)/documents/appointments/$(slotId))) ||
+        hasGroupAccess(resource.data.groupId) ||
+        isMentorFor(resource.data.mentorId);
+      allow list: if hasGroupAccess(resource.data.groupId) ||
+        isMentorFor(resource.data.mentorId);
+      allow create: if signedIn() &&
+        request.auth.token.firebase.sign_in_provider == 'anonymous' &&
+        validAppointment(request.resource.data) &&
+        request.resource.data.slotId == slotId &&
+        request.resource.data.requesterUid == request.auth.uid &&
+        request.resource.data.status == 'pending' &&
+        request.resource.data.createdAt == request.time &&
+        hasGroupAccess(request.resource.data.groupId) &&
+        existsAfter(/databases/$(database)/documents/mentorSlots/$(slotId)) &&
+        getAfter(/databases/$(database)/documents/mentorSlots/$(slotId)).data.status == 'pending' &&
+        getAfter(/databases/$(database)/documents/mentorSlots/$(slotId)).data.requestGroupId ==
+          request.resource.data.groupId &&
+        getAfter(/databases/$(database)/documents/mentorSlots/$(slotId)).data.requestUid ==
+          request.auth.uid &&
+        getAfter(/databases/$(database)/documents/mentorSlots/$(slotId)).data.startsAt ==
+          request.resource.data.startsAt &&
+        getAfter(/databases/$(database)/documents/mentorSlots/$(slotId)).data.location ==
+          request.resource.data.location;
+      allow update: if (
+          isMentorFor(resource.data.mentorId) &&
+          resource.data.status == 'pending' &&
+          validAppointment(request.resource.data) &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'resolvedAt']) &&
+          request.resource.data.status in ['confirmed', 'declined'] &&
+          request.resource.data.resolvedAt == request.time &&
+          existsAfter(/databases/$(database)/documents/mentorSlots/$(slotId)) &&
+          getAfter(/databases/$(database)/documents/mentorSlots/$(slotId)).data.status ==
+            (request.resource.data.status == 'confirmed' ? 'confirmed' : 'available') &&
+          getAfter(/databases/$(database)/documents/mentorSlots/$(slotId)).data.requestGroupId ==
+            (request.resource.data.status == 'confirmed' ? resource.data.groupId : null) &&
+          getAfter(/databases/$(database)/documents/mentorSlots/$(slotId)).data.requestUid ==
+            (request.resource.data.status == 'confirmed' ? resource.data.requesterUid : null)
+        ) ||
+        (
+          resource.data.status == 'declined' &&
+          request.auth != null &&
+          request.auth.token.firebase.sign_in_provider == 'anonymous' &&
+          request.resource.data.status == 'pending' &&
+          validAppointment(request.resource.data) &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'groupId',
+            'requesterUid',
+            'startsAt',
+            'location',
+            'status',
+            'createdAt',
+            'resolvedAt'
+          ]) &&
+          request.resource.data.requesterUid == request.auth.uid &&
+          request.resource.data.createdAt == request.time &&
+          hasGroupAccess(request.resource.data.groupId) &&
+          existsAfter(/databases/$(database)/documents/mentorSlots/$(slotId)) &&
+          getAfter(/databases/$(database)/documents/mentorSlots/$(slotId)).data.status == 'pending' &&
+          getAfter(/databases/$(database)/documents/mentorSlots/$(slotId)).data.requestGroupId ==
+            request.resource.data.groupId &&
+          getAfter(/databases/$(database)/documents/mentorSlots/$(slotId)).data.requestUid ==
+            request.auth.uid &&
+          getAfter(/databases/$(database)/documents/mentorSlots/$(slotId)).data.startsAt ==
+            request.resource.data.startsAt &&
+          getAfter(/databases/$(database)/documents/mentorSlots/$(slotId)).data.location ==
+            request.resource.data.location
+        );
+      allow delete: if false;
+    }
+
+    match /conversations/{conversationId} {
+      allow get: if (signedIn() &&
+          !exists(/databases/$(database)/documents/conversations/$(conversationId))) ||
+        hasGroupAccess(resource.data.groupId) ||
+        isMentorFor(resource.data.mentorId);
+      allow list: if hasGroupAccess(resource.data.groupId) ||
+        isMentorFor(resource.data.mentorId);
+      allow create: if signedIn() &&
+        request.auth.token.firebase.sign_in_provider == 'anonymous' &&
+        request.resource.data.keys().hasOnly(['groupId', 'mentorId', 'createdBy', 'createdAt']) &&
+        request.resource.data.keys().hasAll(['groupId', 'mentorId', 'createdBy', 'createdAt']) &&
+        request.resource.data.groupId is string &&
+        request.resource.data.mentorId is string &&
+        request.resource.data.createdBy == request.auth.uid &&
+        request.resource.data.createdAt == request.time &&
+        hasGroupAccess(request.resource.data.groupId);
+      allow update, delete: if false;
+
+      match /messages/{messageId} {
+        function canReadConversation() {
+          let conversation = get(/databases/$(database)/documents/conversations/$(conversationId)).data;
+          return hasGroupAccess(conversation.groupId) ||
+            isMentorFor(conversation.mentorId);
+        }
+
+        allow get, list: if canReadConversation();
+        allow create: if canReadConversation() &&
+          request.resource.data.keys().hasOnly(['senderUid', 'text', 'createdAt']) &&
+          request.resource.data.keys().hasAll(['senderUid', 'text', 'createdAt']) &&
+          request.resource.data.senderUid == request.auth.uid &&
+          request.resource.data.text is string &&
+          request.resource.data.text.size() >= 1 &&
+          request.resource.data.text.size() <= 2000 &&
+          request.resource.data.createdAt == request.time;
+        allow update, delete: if false;
+      }
     }
 
     match /groups/{groupId} {

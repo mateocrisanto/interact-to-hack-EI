@@ -96,8 +96,14 @@ Todos los controles deben tener una etiqueta accesible, foco visible, área toca
 ### `TarjetaAliado`
 
 - Props: `name`, `kind: 'sponsor' | 'mentor'`, `detail?`, `logo?`.
-- El logo de un auspiciante se presenta sin alteración. Las tarjetas de mentor incluyen acciones «Solicitar cita presencial» y «Abrir chat»; no inventes disponibilidad ni confirmes una solicitud antes de que el flujo lo haga.
+- El logo de un auspiciante se presenta sin alteración. Las tarjetas de mentor incluyen «Elegir una cita presencial» y «Abrir chat». Primero solicitan el identificador de grupo; no inventes disponibilidad ni confirmes una solicitud antes de que el mentor la acepte.
 - Los botones tienen etiquetas explícitas, estado deshabilitado legible cuando corresponda y área táctil mínima de 44 × 44 pt.
+
+### `HorarioMentor` y `HiloChat`
+
+- Un horario muestra fecha, hora y lugar publicados por el mentor, y el estado de la solicitud («Pendiente», «Confirmada» o «Rechazada»).
+- El hilo muestra autor («Tú» o el rol de la otra persona), mensaje y hora local. Mantén los mensajes breves y no solicites nombres ni datos de contacto.
+- Los avisos de error y de conversación vacía se muestran como texto. No simules mensajes enviados ni citas confirmadas.
 
 ### `EstadoPantalla`
 
@@ -118,11 +124,11 @@ Todos los controles deben tener una etiqueta accesible, foco visible, área toca
 | Agenda | Encabezado, EstadoConexion y TarjetaActividad. La vista de administrador dentro de la app permite cargar y editar la agenda; el contenido de muestra se marca y los horarios oficiales siguen pendientes. |
 | Retos | Encabezado, EstadoConexion y TarjetaReto. La vista de administrador dentro de la app permite cargar y editar retos; reglas y fechas no se inventan. |
 | Mapa | Mapa esquemático interactivo con cinco puntos seleccionables: entrada principal, Hall principal, Teatro Casa Blanca, Salón Azul y Edificio Hayek. Las posiciones son ilustrativas, no a escala ni verificadas; no presentarlas como rutas de navegación. |
-| Auspiciantes y mentores | Encabezado y TarjetaAliado; las tarjetas de mentor permiten solicitar una cita presencial o abrir un chat. No ofrecer contacto con auspiciantes como función confirmada. |
+| Auspiciantes y mentores | Encabezado y TarjetaAliado. El panel del mentor permite ingresar el ID grupal, elegir un horario publicado o abrir un chat en tiempo real. La bandeja autenticada del mentor publica horarios, confirma/rechaza citas y responde chats. No ofrecer contacto con auspiciantes como función confirmada. |
 | Anuncios | Encabezado, EstadoConexion y TarjetaAnuncio. La vista de administrador dentro de la app permite cargar y editar anuncios; no simular notificaciones push. |
 | Perfil | Mostrar el identificador del grupo y la información básica de sus integrantes cuando esos datos estén disponibles. No asignar identificadores personales ni convertir el QR de acceso al registro en una credencial individual. |
 
-La vista de administrador es una variante de acceso dentro de la app, no una sección pública adicional. La autenticación y los permisos por rol aún están pendientes.
+La vista de administrador y la bandeja de mentores son accesos dentro de la app, no secciones públicas adicionales. La demo exige cuentas vinculadas a roles de Firebase; la matriz definitiva de permisos debe aprobarse con la organización.
 
 ## 5. Logo y Nooby
 
@@ -160,7 +166,9 @@ La vista de administrador es una variante de acceso dentro de la app, no una sec
 
 - Campos y validaciones del registro; autenticación y permisos de la vista de administrador.
 - Datos del grupo, formato de su identificador, quién puede verlos y cómo se actualizan.
-- Disponibilidad, confirmación y cancelación de citas; operación, privacidad y retención del chat.
+- Aprobación del cliente para horarios publicados y confirmación de citas; cancelación y operación, privacidad y retención del chat.
+- Confirmar el identificador de grupo como credencial de acceso a citas y conversaciones; compartirlo solo con integrantes.
+- Confirmar qué personal responderá y con qué tiempos de atención; D4 usa cuentas individuales de mentor para la demo.
 - Confirmar si habrá contacto con auspiciantes, prioridad del MVP y métricas de éxito.
 - Archivo original de Nooby y confirmación de los fondos/tamaños permitidos para la app.
 - Confirmar licencia y redistribución de las fuentes Groupe y Next Sphere.

@@ -1,4 +1,6 @@
-import { Body, Card, Heading, Label, ScreenFrame, StateMessage } from '../../components/ui';
+import { router, type Href } from 'expo-router';
+import { AppButton, Body, Card, Heading, Label, ScreenFrame, StateMessage } from '../../components/ui';
+import { MentorSupportPanel } from '../../components/MentorSupportPanel';
 import { useEventContent } from '../../providers/EventContentProvider';
 
 export default function AlliesScreen() {
@@ -33,9 +35,15 @@ export default function AlliesScreen() {
             <Heading>{mentor.name}</Heading>
             <Body>{mentor.specialty}</Body>
             <Body muted>{mentor.availability}</Body>
+            <MentorSupportPanel mentor={mentor} />
           </Card>
         ))
       )}
+      <AppButton
+        label="Acceso de mentores"
+        onPress={() => router.push('/mentor' as Href)}
+        variant="secondary"
+      />
     </ScreenFrame>
   );
 }

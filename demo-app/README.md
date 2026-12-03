@@ -12,9 +12,9 @@ npx expo start
 
 `.env.local` es configuración local de la app web de Firebase. No uses ni compartas una clave de cuenta de servicio. Si no completas las variables, la app funciona en modo de muestra y avisa que el contenido no es oficial.
 
-Activa los proveedores **Email/Password** y **Anonymous** en Firebase Authentication. Crea la cuenta del administrador en Authentication y, desde Firestore Console, crea un documento vacío `admins/{uid}` con su UID como ID. La app solo puede leer su propio documento de rol; los roles no se pueden crear desde el cliente.
+Activa los proveedores **Email/Password** y **Anonymous** en Firebase Authentication. Crea la cuenta del administrador en Authentication y, desde Firestore Console, crea un documento vacío `admins/{uid}` con su UID como ID. Para cada mentor crea también una cuenta Email/Password y `mentorAccounts/{uid}` con el campo `mentorId` igual al ID de ese mentor dentro de `events/i2h2027.mentors`. La app solo puede leer el propio documento de rol; los roles no se pueden crear desde el cliente.
 
-Revisa y publica `firestore.rules` en Firebase Console antes de probar escrituras. Las reglas permiten lectura pública del contenido del evento, cambios solo a cuentas con documento de administrador, creación de grupos por usuarios anónimos o administradores, y lectura privada de cada grupo por su propietario o un administrador. No permiten listar grupos.
+Revisa y publica `firestore.rules` en Firebase Console antes de probar escrituras. Las reglas permiten lectura pública del contenido y de horarios disponibles, administración de contenido por cuentas administradoras, y acceso de cada mentor solo a su bandeja. El participante debe autenticarse anónimamente y asociar la sesión con un identificador de grupo existente. No permiten listar grupos; conversaciones y citas solo son visibles para el grupo asociado y el mentor correspondiente.
 
 La pantalla Registro muestra un QR que apunta a `EXPO_PUBLIC_REGISTRATION_URL`, si se define. Sin esa variable usa el enlace del entorno actual. Si se escaneará desde otro dispositivo, configura una URL accesible desde ese dispositivo (IP de la red local durante desarrollo o URL pública desplegada) que abra `/registro`, y reinicia Expo.
 
@@ -45,7 +45,17 @@ La app escucha `events/i2h2027`. El documento debe tener estos seis campos, todo
 }
 ```
 
-El esquema es una decisión de implementación, no una regla del cliente. Los administradores pueden crear o editar agenda, retos y anuncios desde la app. El registro guarda nombre del grupo, encargado, integrantes, UID propietario y fecha de creación; cada grupo genera un documento cuyo ID es el identificador grupal. Los datos se guardan solo cuando Firebase está configurado; el modo demo genera un identificador temporal y no persiste el registro.
+El esquema es una decisión de implementación, no una regla del cliente. Los administradores pueden crear o editar agenda, retos y anuncios desde la app. El registro guarda nombre del grupo, encargado, integrantes, UID propietario y fecha de creación; cada grupo genera un documento cuyo ID es el identificador grupal.
+
+D4 agrega estas colecciones:
+
+- `mentorAccounts/{uid}`: vínculo protegido entre una cuenta de Authentication y `mentorId`.
+- `mentorSlots/{slotId}`: horarios publicados por mentor, con estado `available`, `pending` o `confirmed`.
+- `appointments/{slotId}`: solicitud asociada al grupo y a un único horario. El mentor confirma o rechaza; rechazar libera el horario.
+- `groupAccess/{uid}`: acceso anónimo de la sesión a un ID de grupo.
+- `conversations/{groupId--mentorId}/messages/{messageId}`: chat en tiempo real entre un grupo y un mentor.
+
+El identificador grupal actúa como credencial para acceder a las conversaciones y citas del grupo; compártelo solo con sus integrantes. Las sesiones anónimas en la app nativa son temporales; al abrir la app de nuevo, el integrante vuelve a ingresar el ID grupal. No se solicitan nombres ni datos de contacto para D4. Los mensajes no tienen borrado automático; acuerda la retención antes de cargar conversaciones reales.
 
 No se deben usar nombres reales hasta que la organización confirme finalidad, acceso, retención y eliminación de los datos. El formulario solicita confirmación de autorización para registrar los nombres. Las reglas limitan cada registro a 1–8 integrantes y no permiten lectura pública ni consultas de listado.
 
@@ -53,6 +63,6 @@ El mapa incluye únicamente la entrada principal, el Hall principal, el Teatro C
 
 ## Estado de producto
 
-La demo cubre D1–D3: administración de agenda, retos y anuncios; formulario de grupos accesible por enlace/QR; y registro de grupos preformados con identificador grupal. No implementa D4–D5 (solicitudes a mentores ni vista de perfil del grupo). El contenido de muestra no es información oficial del evento.
+La demo cubre D1–D4: administración, registro de grupos y solicitudes de cita/chat a mentores. D4 requiere Firebase, cuentas de mentor y horarios publicados; el modo demo no persiste ni transmite mensajes o citas. No implementa D5 (vista de perfil del grupo). El contenido de muestra no es información oficial del evento.
 
-Quedan pendientes la validación de privacidad y retención de datos, el plano oficial y ubicaciones exactas, el contenido oficial del evento y el asset original de Nooby.
+Quedan pendientes la aprobación del flujo de citas, las políticas de privacidad y retención del chat, el plano oficial y ubicaciones exactas, el contenido oficial del evento y el asset original de Nooby.

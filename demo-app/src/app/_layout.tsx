@@ -24,6 +24,7 @@ export default function RootLayout() {
         <Stack.Screen name="index" />
         <Stack.Screen name="registro" />
         <Stack.Screen name="admin" />
+        <Stack.Screen name="mentor" />
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="perfil" />
       </Stack>
