@@ -1,15 +1,15 @@
 # PRD · App Interact2Hack 2027
 
-> **Borrador para validar con el cliente.** La fuente disponible contiene las preguntas P1–P5, pero no sus respuestas. Por eso este documento separa datos publicados, propuesta de demo y decisiones pendientes. No debe tratarse como alcance aprobado hasta completar `docs/cliente/respuestas.md`.
+> **Borrador actualizado con P1–P5.** Las decisiones D1–D5 se trazan a las respuestas registradas en `docs/cliente/respuestas.md`. Los detalles que el cliente no confirmó siguen marcados como supuestos o puntos abiertos; este documento no implica que la implementación esté terminada.
 
-- **Versión:** 0.1 · 2 de diciembre de 2026
+- **Versión:** 0.2 · 2 de diciembre de 2026
 - **Equipo:** Mateo Crisanto
 - **Fuente primaria de decisiones:** [respuestas del Avance 1](../cliente/respuestas.md)
 - **Contexto del evento:** `recursos/Interact2Hack 2027 · Propuesta para auspiciantes.html`
 
 ## 1. Resumen
 
-Propuesta de app móvil para reunir en un solo lugar información útil del Interact2Hack 2027: agenda, retos, mapa, auspiciantes y mentores, anuncios y perfil. Está pensada para las personas que asisten al evento; la propuesta oficial describe como público a estudiantes de colegio, universitarios y profesionales. El problema que resolvería —consultar horarios, ubicaciones y avisos sin depender de canales separados— es una hipótesis del equipo: el cliente aún no la confirmó en las respuestas disponibles.
+App móvil para asistentes y organizadores del Interact2Hack 2027. Reúne la información del evento, permite que personas con el enlace o QR accedan al registro, que el encargado o administrador registre grupos formados fuera de la app y que los participantes soliciten ayuda a mentores por una cita presencial o un chat integrado. Los organizadores también gestionan agenda, retos y anuncios desde una vista de administrador dentro de la app. El público publicado del evento incluye estudiantes de colegio, universitarios y profesionales; los campos, permisos y flujos detallados que el cliente no especificó siguen pendientes.
 
 ## 2. El evento
 
@@ -26,16 +26,15 @@ Propuesta de app móvil para reunir en un solo lugar información útil del Inte
 
 ## 3. Usuarios y roles
 
-La propuesta del evento menciona estudiantes de colegio, universitarios y profesionales como asistentes. No confirma todavía qué grupos tendrán cuenta ni permisos dentro de la app.
+La propuesta del evento menciona estudiantes de colegio, universitarios y profesionales como asistentes. P1–P5 confirman funciones para participantes, encargados de grupo, administradores y mentores, pero no definen autenticación, permisos detallados ni qué datos verá cada rol.
 
 | Rol candidato | Uso propuesto | Qué está confirmado |
 | --- | --- | --- |
-| Participante | Consultar las secciones públicas del evento y, si se aprueba, gestionar un perfil | Es parte del público del evento; registro, datos y permisos siguen abiertos (P2, P3, P5) |
-| Mentor | Consultar su perfil publicado y atender a participantes; la reserva de turnos está sin decidir | La pregunta P4 plantea estas opciones, sin respuesta |
-| Organizador | Mantener agenda, retos y anuncios | La pregunta P1 plantea dónde administrar el contenido, sin respuesta |
-| Auspiciante | Aparecer en la sección de auspiciantes | La propuesta describe paquetes de auspicio; no confirma acceso ni acciones dentro de la app |
-
-No se deben implementar permisos de administración ni flujos de reserva, equipos o credenciales hasta recibir confirmación.
+| Participante | Acceder al registro mediante enlace o QR, consultar contenido y solicitar ayuda a mentores | El acceso al registro está abierto para quien tenga el enlace o QR (P2); el alcance de cuenta y lectura de cada sección queda por definir |
+| Encargado del grupo | Registrar en la app un grupo que ya fue formado fuera de ella | El cliente confirmó este flujo (P3); sus permisos y si puede editar el registro quedan abiertos |
+| Organizador / administrador | Usar una vista de administrador dentro de la app para cargar y editar agenda, retos y anuncios | La ubicación de esta vista y esos contenidos están confirmados (P1); autenticación y permisos detallados no |
+| Mentor | Recibir solicitudes de cita presencial y preguntas o solicitudes de ayuda por chat | El cliente confirmó ambos canales dentro de la app (P4); horarios, disponibilidad y operación del chat quedan abiertos |
+| Auspiciante | Aparecer en la sección de auspiciantes | La propuesta describe paquetes de auspicio; no se confirmó un canal de contacto con auspiciantes dentro de la app |
 
 ## 4. Secciones de la app
 
@@ -44,28 +43,34 @@ La siguiente tabla es una **propuesta de contenido para la demo**, no una descri
 | Sección | Qué haría en la propuesta | Información prevista | Quién actualiza |
 | --- | --- | --- | --- |
 | Splash con Nooby | Presentar la identidad del evento al abrir la app | Logo oficial y mascota Nooby sin modificar | Identidad fija; archivo original de Nooby no está en los recursos localizados |
-| Registro | Recoger solo los datos que el cliente autorice | Campos, verificación y acceso todavía por definir | Organización / participante, por confirmar (P2) |
-| Agenda | Permitir consultar actividades por día y hora | Actividad, hora, lugar y descripción, si la organización entrega esos datos | Organización; mecanismo por confirmar (P1) |
-| Retos | Presentar retos y sus condiciones | Nombre, descripción, reglas, fechas y contenido que se autorice publicar | Organización; mecanismo y visibilidad por confirmar (P1, P2) |
+| Registro | Permitir iniciar el registro desde el enlace o QR del evento y registrar grupos ya formados | Datos del grupo e integrantes; campos y validaciones por confirmar | El encargado del grupo o un administrador registra el grupo (P3); responsable del acceso general por confirmar (P2) |
+| Agenda | Permitir consultar la programación | Actividad, hora y lugar, cuando la organización entregue esos datos | Administradores desde la vista dentro de la app (P1) |
+| Retos | Presentar retos y sus condiciones | Nombre, descripción, reglas y fechas confirmadas por la organización | Administradores desde la vista dentro de la app (P1) |
 | Mapa | Ayudar a encontrar los espacios del evento | Plano y puntos de interés; el plano no está en los recursos revisados | Organización / equipo, por confirmar |
-| Auspiciantes y mentores | Mostrar aliados y perfiles de mentoría | Nombre, marca, especialidad y disponibilidad solo si se confirman esos datos | Organización; alcance de mentoría por confirmar (P4) |
-| Anuncios | Presentar avisos del evento | Texto, fecha/hora y nivel de urgencia, si el cliente define niveles | Organización; mecanismo por confirmar (P1) |
-| Perfil | Mostrar la identidad del asistente | Datos y credencial/QR por decidir | Participante / organización, por confirmar (P2, P5) |
+| Auspiciantes y mentores | Mostrar aliados y permitir solicitar ayuda a mentores por cita presencial o chat integrado | Perfil del mentor, disponibilidad y canal de ayuda; no se confirmó contacto con auspiciantes | Administradores publican la información; responsables de responder y administrar solicitudes por confirmar (P4) |
+| Anuncios | Presentar avisos del evento | Texto y datos editoriales que defina la organización | Administradores desde la vista dentro de la app (P1) |
+| Perfil | Mostrar el identificador del grupo y la información básica de sus integrantes | No se usa un identificador individual; formato del identificador y campos de integrantes por confirmar | El grupo se registra por su encargado o un administrador (P3, P5); edición posterior por confirmar |
 
 ## 5. Reglas de negocio (decisiones del cliente)
 
-No se registra ninguna regla como decisión del cliente: el archivo de la sesión contiene preguntas sin respuestas. No hay decisiones D1, D2… verificables todavía. Las respuestas a P1–P5 deben agregarse primero al archivo fuente y luego convertirse en reglas numeradas con una acción observable en la app.
+1. **D1 — Administración en la app (P1).** La app debe incluir una vista de administrador desde la que se pueda cargar y editar agenda, retos y anuncios.
+2. **D2 — Acceso al registro (P2).** El registro debe estar abierto a las personas que accedan mediante el enlace o QR del evento; no requiere una lista previa de inscritos según la respuesta recibida.
+3. **D3 — Registro de grupos existentes (P3).** Los grupos se forman fuera de la app y se registran dentro de ella por su encargado o un administrador; la app no crea los equipos.
+4. **D4 — Solicitud de ayuda a mentores (P4).** Un participante debe poder solicitar ayuda mediante una cita presencial o un chat integrado en la app.
+5. **D5 — Identificación por grupo (P5).** La app debe manejar un identificador por grupo y mostrar información básica de sus integrantes; no debe asignar un identificador personal a cada participante.
+
+Estas reglas expresan únicamente lo confirmado en P1–P5. No definen detalles técnicos, campos, permisos ni procesos que no aparecen en las respuestas.
 
 ## 6. Alcance del MVP
 
-**Estado: propuesta de trabajo no aprobada.** Las ocho secciones anteriores forman el perímetro solicitado para la demo de curso. Las fuentes disponibles no permiten declarar cuáles son imprescindibles para el día del evento, cuáles pueden esperar ni qué queda fuera.
+Las ocho secciones forman el perímetro solicitado para la demo del curso. D1–D5 determinan las funciones confirmadas que deben reflejarse en el producto. El cliente no priorizó explícitamente qué debe estar listo primero para el día del evento.
 
-| Categoría | Propuesta provisional | Validación necesaria |
+| Categoría | Alcance / prioridad disponible | Validación necesaria |
 | --- | --- | --- |
-| Demo actual | Recorrer las ocho secciones con contenido de muestra señalado como no oficial | Confirmar usuarios, datos y flujos con el cliente |
-| Imprescindible el día del evento | Sin priorización confirmada | Preguntar al cliente qué tarea debe resolver primero |
-| Puede esperar | Sin priorización confirmada | Acordar orden de entrega |
-| Fuera de alcance | Sin exclusiones confirmadas | Acordar explícitamente si habrá equipos, reservas, administración, notificaciones y credenciales |
+| Funcionalidad confirmada | Vista de administrador para agenda, retos y anuncios; acceso al registro por enlace o QR; registro de grupos preformados; identificador por grupo; solicitud de ayuda a mentores por cita presencial o chat | Precisar campos, permisos, disponibilidad y operación de cada flujo |
+| Imprescindible para el día del evento | La prioridad relativa no fue indicada; las funciones D1–D5 son las únicas necesidades funcionales confirmadas en P1–P5 | Consultar al cliente qué debe estar disponible primero y qué tolera una alternativa manual |
+| Puede esperar | No hay funcionalidades priorizadas para después | Acordar orden de entrega con el cliente |
+| Fuera de alcance confirmado | Crear o formar equipos dentro de la app y asignar un identificador personal a cada participante | No incluir estos flujos salvo que el cliente cambie su decisión (P3, P5) |
 
 ## 7. Requisitos no funcionales
 
@@ -78,7 +83,7 @@ No se registra ninguna regla como decisión del cliente: el archivo de la sesió
 
 ## 8. Métricas de éxito
 
-No hay metas ni métricas cuantitativas confirmadas. Para la prueba con el cliente, se propone observar si una persona puede encontrar la siguiente actividad, ubicar un espacio y reconocer un anuncio en la demo. El equipo debe acordar tareas, participantes y umbrales antes de presentarlas como métricas de éxito del producto.
+No hay metas ni métricas cuantitativas confirmadas. Para una prueba con el cliente, se propone observar si un administrador puede publicar o editar contenido, si un encargado completa el registro de un grupo, si una persona encuentra el identificador de su grupo y si un participante inicia una solicitud de cita o chat con un mentor. También se puede medir si los asistentes encuentran la siguiente actividad y un anuncio. El equipo debe acordar participantes, umbrales y tratamiento de datos antes de presentarlas como métricas de éxito del producto.
 
 ## 9. Supuestos y puntos abiertos
 
@@ -86,18 +91,20 @@ No hay metas ni métricas cuantitativas confirmadas. Para la prueba con el clien
 
 - **S1.** Las ocho secciones indicadas en la consigna se mostrarán en la demo aunque su contenido esté incompleto.
 - **S2.** El contenido de demostración es ficticio y se marcará como tal; no representa horarios, lugares, retos, personas ni anuncios oficiales.
-- **S3.** El documento de Firebase `events/i2h2027` se usará como contrato provisional de lectura para cargar contenido público. El cliente no ha aprobado este esquema.
+- **S3.** El documento de Firebase `events/i2h2027` se usa como contrato provisional de lectura para cargar contenido de la demo. El cliente no ha aprobado este esquema ni las reglas de acceso.
 
 ### Puntos abiertos
 
 | ID | Pregunta pendiente | A quién consultar | Referencia |
 | --- | --- | --- | --- |
-| A1 | ¿Dónde y quién administra agenda, retos y anuncios? | Cliente / organización | P1 |
-| A2 | ¿Quién puede registrarse y cómo se valida su inscripción? | Cliente / organización | P2 |
-| A3 | ¿Los equipos existen fuera de la app o se crean/gestionan dentro? | Cliente / organización | P3 |
-| A4 | ¿Los mentores solo se consultan o se pueden reservar? ¿Hay comunicación con auspiciantes? | Cliente / organización | P4 |
-| A5 | ¿Qué datos muestra el perfil? ¿Se requiere QR o credencial? | Cliente / organización | P5 |
-| A6 | ¿Cuál es la cantidad prevista de asistentes, el horario exacto y el estado de conectividad? | Organización | Propuesta del evento no lo especifica |
-| A7 | ¿Qué plano y puntos de interés se deben mostrar? | Organización | No aparece en los recursos revisados |
-| A8 | ¿Qué datos personales se recogen, quién los consulta y cuándo se eliminan? | Cliente / responsable de datos | Sin respuesta disponible |
-| A9 | ¿Cuál es el archivo original de Nooby y cuáles son las reglas aprobadas para su uso? | Cliente | No se encontró en `recursos/` |
+| A1 | ¿Cómo se autentica a un administrador y qué permisos tendrá cada rol? | Cliente / organización | P1 confirma la vista, no la autenticación ni la matriz de permisos |
+| A2 | ¿Qué datos y validaciones exige el registro accesible por enlace o QR? | Cliente / organización | P2 confirma el acceso abierto, no los campos |
+| A3 | ¿Qué datos componen el registro del grupo y quién puede corregirlo? ¿Cómo se genera y presenta su identificador? | Cliente / organización | P3 y P5 |
+| A4 | ¿Qué disponibilidad, confirmación, cancelación y horarios aplican a las citas presenciales? | Cliente / mentores | P4 |
+| A5 | ¿Cómo funciona el chat, quién lo atiende y qué reglas de privacidad y retención tiene? | Cliente / responsable de datos | P4 |
+| A6 | ¿Los participantes pueden contactar también a auspiciantes desde la app? | Cliente / organización | No confirmado en P4 |
+| A7 | ¿Qué información básica de integrantes se recopila y quién puede verla? | Cliente / responsable de datos | P5 |
+| A8 | ¿Cuál es la cantidad prevista de asistentes, el horario exacto y el estado de conectividad? | Organización | Propuesta del evento no lo especifica |
+| A9 | ¿Qué plano y puntos de interés se deben mostrar y cuál es el archivo original de Nooby? | Organización / cliente | No aparecen en los recursos revisados |
+| A10 | ¿Qué funciones son prioritarias para el día del evento y con qué métricas se medirá el éxito? | Cliente / organización | Sin respuesta disponible |
+| A11 | ¿Qué plataformas, idioma final y política de privacidad se requieren? | Cliente / responsable de datos | Sin respuesta disponible |
