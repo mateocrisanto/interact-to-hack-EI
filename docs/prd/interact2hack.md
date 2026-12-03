@@ -46,7 +46,7 @@ La siguiente tabla es una **propuesta de contenido para la demo**, no una descri
 | Registro | Permitir iniciar el registro desde el enlace o QR del evento y registrar grupos ya formados | Datos del grupo e integrantes; campos y validaciones por confirmar | El encargado del grupo o un administrador registra el grupo (P3); responsable del acceso general por confirmar (P2) |
 | Agenda | Permitir consultar la programación | Actividad, hora y lugar, cuando la organización entregue esos datos | Administradores desde la vista dentro de la app (P1) |
 | Retos | Presentar retos y sus condiciones | Nombre, descripción, reglas y fechas confirmadas por la organización | Administradores desde la vista dentro de la app (P1) |
-| Mapa | Ayudar a encontrar los espacios del evento | Plano y puntos de interés; el plano no está en los recursos revisados | Organización / equipo, por confirmar |
+| Mapa | Mostrar cinco puntos seleccionables del campus como orientación esquemática | Entrada principal, Hall principal, Teatro Casa Blanca, Salón Azul y Edificio Hayek. El mapa actual es no a escala y no representa posiciones verificadas | Equipo para esta demo; ubicación exacta pendiente de validar con la USFQ |
 | Auspiciantes y mentores | Mostrar aliados y permitir solicitar ayuda a mentores por cita presencial o chat integrado | Perfil del mentor, disponibilidad y canal de ayuda; no se confirmó contacto con auspiciantes | Administradores publican la información; responsables de responder y administrar solicitudes por confirmar (P4) |
 | Anuncios | Presentar avisos del evento | Texto y datos editoriales que defina la organización | Administradores desde la vista dentro de la app (P1) |
 | Perfil | Mostrar el identificador del grupo y la información básica de sus integrantes | No se usa un identificador individual; formato del identificador y campos de integrantes por confirmar | El grupo se registra por su encargado o un administrador (P3, P5); edición posterior por confirmar |
@@ -105,6 +105,6 @@ No hay metas ni métricas cuantitativas confirmadas. Para una prueba con el clie
 | A6 | ¿Los participantes pueden contactar también a auspiciantes desde la app? | Cliente / organización | No confirmado en P4 |
 | A7 | ¿Qué información básica de integrantes se recopila y quién puede verla? | Cliente / responsable de datos | P5 |
 | A8 | ¿Cuál es la cantidad prevista de asistentes, el horario exacto y el estado de conectividad? | Organización | Propuesta del evento no lo especifica |
-| A9 | ¿Qué plano y puntos de interés se deben mostrar y cuál es el archivo original de Nooby? | Organización / cliente | No aparecen en los recursos revisados |
+| A9 | ¿Qué plano y coordenadas oficiales corresponden a los cinco puntos esquemáticos y cuál es el archivo original de Nooby? | Organización / cliente | Se implementó el alcance de mapa solicitado; ubicaciones y rutas exactas siguen sin verificarse |
 | A10 | ¿Qué funciones son prioritarias para el día del evento y con qué métricas se medirá el éxito? | Cliente / organización | Sin respuesta disponible |
 | A11 | ¿Qué plataformas, idioma final y política de privacidad se requieren? | Cliente / responsable de datos | Sin respuesta disponible |
