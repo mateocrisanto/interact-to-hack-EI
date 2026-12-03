@@ -368,6 +368,7 @@ service cloud.firestore {
 
     match /groups/{groupId} {
       allow get: if isAdmin() ||
+        hasGroupAccess(groupId) ||
         (signedIn() && resource.data.ownerUid == request.auth.uid);
       allow list: if false;
       allow create: if signedIn() &&

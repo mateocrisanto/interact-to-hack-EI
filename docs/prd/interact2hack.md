@@ -49,7 +49,7 @@ La siguiente tabla es una **propuesta de contenido para la demo**, no una descri
 | Mapa | Mostrar cinco puntos seleccionables del campus como orientación esquemática | Entrada principal, Hall principal, Teatro Casa Blanca, Salón Azul y Edificio Hayek. El mapa actual es no a escala y no representa posiciones verificadas | Equipo para esta demo; ubicación exacta pendiente de validar con la USFQ |
 | Auspiciantes y mentores | Mostrar aliados; permitir solicitar una cita presencial en un horario publicado o iniciar un chat integrado con un mentor | Perfil público, especialidad y disponibilidad; la demo solicita el identificador de grupo para asociar la cita y la conversación | Administradores publican perfiles; cada mentor gestiona sus horarios, confirma/rechaza citas y responde chats en la demo. La operación queda por confirmar con el cliente (P4) |
 | Anuncios | Presentar avisos del evento | Texto y datos editoriales que defina la organización | Administradores desde la vista dentro de la app (P1) |
-| Perfil | Mostrar el identificador del grupo y la información básica de sus integrantes | No se usa un identificador individual; formato del identificador y campos de integrantes por confirmar | El grupo se registra por su encargado o un administrador (P3, P5); edición posterior por confirmar |
+| Perfil | Permitir que el grupo consulte la información básica de su registro | ID grupal, nombre del grupo, persona encargada e integrantes registrados; sin credencial individual | Se consultan los datos registrados por el encargado o administrador (P3, P5); edición posterior por confirmar |
 
 ## 5. Reglas de negocio (decisiones del cliente)
 
@@ -78,7 +78,7 @@ Las ocho secciones forman el perímetro solicitado para la demo del curso. D1–
 - **Idioma:** español para esta demo; idioma final pendiente de confirmación.
 - **Accesibilidad:** propuesta de diseño: contraste mínimo 4,5:1 para texto normal, objetivos táctiles de al menos 44 × 44 puntos y estados anunciados con texto además de color. Estos criterios se aplican al prototipo y no se atribuyen al cliente.
 - **Funcionamiento sin conexión:** no confirmado. La demo no promete disponibilidad offline ni sincronización en segundo plano.
-- **Privacidad:** con Firebase configurado, la demo guarda el registro del grupo y los mensajes y solicitudes asociados a su ID grupal. D4 no solicita nombres ni datos de contacto. Antes de usar datos reales se deben definir finalidad, acceso, retención y eliminación; no se ha configurado borrado automático.
+- **Privacidad:** con Firebase configurado, la demo guarda el registro del grupo y los mensajes y solicitudes asociados a su ID grupal. El ID permite ver el perfil y debe tratarse como credencial compartida solo entre integrantes. D4 no solicita nombres ni datos de contacto adicionales; D5 muestra los nombres ya incluidos en el registro. Antes de usar datos reales se deben definir finalidad, acceso, retención y eliminación; no se ha configurado borrado automático.
 - **D4 en la demo:** se requiere el identificador de grupo para solicitar una cita o usar el chat; no se solicitan nombres ni datos de contacto adicionales. El ID permite acceder a las conversaciones y debe compartirse solo con integrantes del grupo. La aprobación de este uso, la retención del chat y el tratamiento de solicitudes deben confirmarse con el cliente.
 - **Restricción técnica del curso:** la demo se construye con React Native, Expo y Firebase. Es una restricción de implementación del curso, no una decisión del cliente.
 
@@ -94,6 +94,7 @@ No hay metas ni métricas cuantitativas confirmadas. Para una prueba con el clie
 - **S2.** El contenido de demostración es ficticio y se marcará como tal; no representa horarios, lugares, retos, personas ni anuncios oficiales.
 - **S3.** El documento de Firebase `events/i2h2027` se usa como contrato provisional de lectura para cargar contenido de la demo. El cliente no ha aprobado este esquema ni las reglas de acceso.
 - **S4.** Para la demo se aprobó que el mentor publique horarios y el participante elija uno; la solicitud queda pendiente hasta que el mentor la confirme o rechace. El ID grupal da acceso a citas y chats; cada mentor inicia sesión con una cuenta vinculada por la organización. Esta operación implementa D4, pero no es una decisión confirmada por el cliente.
+- **S5.** El perfil de la demo muestra los campos ya recogidos al registrar el grupo (nombre del grupo, encargado e integrantes). El ID grupal autoriza la consulta; no se generan credenciales individuales. La política de acceso debe confirmarse antes de usar nombres reales.
 
 ### Puntos abiertos
 

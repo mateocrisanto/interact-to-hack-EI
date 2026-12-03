@@ -55,7 +55,7 @@ D4 agrega estas colecciones:
 - `groupAccess/{uid}`: acceso anónimo de la sesión a un ID de grupo.
 - `conversations/{groupId--mentorId}/messages/{messageId}`: chat en tiempo real entre un grupo y un mentor.
 
-El identificador grupal actúa como credencial para acceder a las conversaciones y citas del grupo; compártelo solo con sus integrantes. Las sesiones anónimas en la app nativa son temporales; al abrir la app de nuevo, el integrante vuelve a ingresar el ID grupal. No se solicitan nombres ni datos de contacto para D4. Los mensajes no tienen borrado automático; acuerda la retención antes de cargar conversaciones reales.
+El identificador grupal actúa como credencial para consultar el perfil del grupo y acceder a sus conversaciones y citas; compártelo solo con sus integrantes. El perfil muestra el ID, nombre del grupo, encargado e integrantes registrados; no genera códigos o credenciales individuales. Las sesiones anónimas en la app nativa son temporales; al abrir la app de nuevo, el integrante vuelve a ingresar el ID grupal. D4 no solicita nombres ni datos de contacto adicionales. Los mensajes no tienen borrado automático; acuerda la retención antes de cargar conversaciones reales.
 
 No se deben usar nombres reales hasta que la organización confirme finalidad, acceso, retención y eliminación de los datos. El formulario solicita confirmación de autorización para registrar los nombres. Las reglas limitan cada registro a 1–8 integrantes y no permiten lectura pública ni consultas de listado.
 
@@ -63,6 +63,6 @@ El mapa incluye únicamente la entrada principal, el Hall principal, el Teatro C
 
 ## Estado de producto
 
-La demo cubre D1–D4: administración, registro de grupos y solicitudes de cita/chat a mentores. D4 requiere Firebase, cuentas de mentor y horarios publicados; el modo demo no persiste ni transmite mensajes o citas. No implementa D5 (vista de perfil del grupo). El contenido de muestra no es información oficial del evento.
+La demo cubre D1–D5: administración, registro de grupos, solicitudes de cita/chat y perfil del grupo. D4 requiere Firebase, cuentas de mentor y horarios publicados; D5 requiere un ID existente en Firestore. El modo demo no persiste ni permite recuperar perfiles, mensajes o citas. El contenido de muestra no es información oficial del evento.
 
 Quedan pendientes la aprobación del flujo de citas, las políticas de privacidad y retención del chat, el plano oficial y ubicaciones exactas, el contenido oficial del evento y el asset original de Nooby.

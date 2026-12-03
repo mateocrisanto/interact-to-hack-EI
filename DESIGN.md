@@ -126,7 +126,7 @@ Todos los controles deben tener una etiqueta accesible, foco visible, área toca
 | Mapa | Mapa esquemático interactivo con cinco puntos seleccionables: entrada principal, Hall principal, Teatro Casa Blanca, Salón Azul y Edificio Hayek. Las posiciones son ilustrativas, no a escala ni verificadas; no presentarlas como rutas de navegación. |
 | Auspiciantes y mentores | Encabezado y TarjetaAliado. El panel del mentor permite ingresar el ID grupal, elegir un horario publicado o abrir un chat en tiempo real. La bandeja autenticada del mentor publica horarios, confirma/rechaza citas y responde chats. No ofrecer contacto con auspiciantes como función confirmada. |
 | Anuncios | Encabezado, EstadoConexion y TarjetaAnuncio. La vista de administrador dentro de la app permite cargar y editar anuncios; no simular notificaciones push. |
-| Perfil | Mostrar el identificador del grupo y la información básica de sus integrantes cuando esos datos estén disponibles. No asignar identificadores personales ni convertir el QR de acceso al registro en una credencial individual. |
+| Perfil | Pedir el ID grupal y mostrar el ID, nombre del grupo, encargado e integrantes registrados. No asignar identificadores personales ni generar QR individuales. El ID es una credencial compartida; indicarlo antes de consultar el perfil. |
 
 La vista de administrador y la bandeja de mentores son accesos dentro de la app, no secciones públicas adicionales. La demo exige cuentas vinculadas a roles de Firebase; la matriz definitiva de permisos debe aprobarse con la organización.
 
@@ -165,7 +165,7 @@ La vista de administrador y la bandeja de mentores son accesos dentro de la app,
 ## 9. Decisiones pendientes
 
 - Campos y validaciones del registro; autenticación y permisos de la vista de administrador.
-- Datos del grupo, formato de su identificador, quién puede verlos y cómo se actualizan.
+- Aprobación de quién puede consultar los nombres del perfil grupal y la política para corregirlos o eliminarlos.
 - Aprobación del cliente para horarios publicados y confirmación de citas; cancelación y operación, privacidad y retención del chat.
 - Confirmar el identificador de grupo como credencial de acceso a citas y conversaciones; compartirlo solo con integrantes.
 - Confirmar qué personal responderá y con qué tiempos de atención; D4 usa cuentas individuales de mentor para la demo.
