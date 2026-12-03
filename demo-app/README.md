@@ -12,9 +12,15 @@ npx expo start
 
 `.env.local` es configuración local de la app web de Firebase. No uses ni compartas una clave de cuenta de servicio. Si no completas las variables, la app funciona en modo de muestra y avisa que el contenido no es oficial.
 
-## Esquema Firestore provisional
+Activa los proveedores **Email/Password** y **Anonymous** en Firebase Authentication. Crea la cuenta del administrador en Authentication y, desde Firestore Console, crea un documento vacío `admins/{uid}` con su UID como ID. La app solo puede leer su propio documento de rol; los roles no se pueden crear desde el cliente.
 
-La demo escucha únicamente `events/i2h2027`. El documento debe tener estos seis campos, todos arreglos (pueden estar vacíos):
+Revisa y publica `firestore.rules` en Firebase Console antes de probar escrituras. Las reglas permiten lectura pública del contenido del evento, cambios solo a cuentas con documento de administrador, creación de grupos por usuarios anónimos o administradores, y lectura privada de cada grupo por su propietario o un administrador. No permiten listar grupos.
+
+La pantalla Registro muestra un QR que apunta a `EXPO_PUBLIC_REGISTRATION_URL`, si se define. Sin esa variable usa el enlace del entorno actual. Si se escaneará desde otro dispositivo, configura una URL accesible desde ese dispositivo (IP de la red local durante desarrollo o URL pública desplegada) que abra `/registro`, y reinicia Expo.
+
+## Esquema de Firestore
+
+La app escucha `events/i2h2027`. El documento debe tener estos seis campos, todos arreglos (pueden estar vacíos):
 
 ```json
 {
@@ -39,10 +45,14 @@ La demo escucha únicamente `events/i2h2027`. El documento debe tener estos seis
 }
 ```
 
-El esquema es una decisión provisional de implementación, no una regla del cliente. El prototipo no escribe en Firestore, no registra cuentas y no persiste el formulario. La regla de ejemplo `firestore.rules` permite leer solo el documento público de contenido y deniega escrituras; revísala con la organización antes de desplegarla en el proyecto existente.
+El esquema es una decisión de implementación, no una regla del cliente. Los administradores pueden crear o editar agenda, retos y anuncios desde la app. El registro guarda nombre del grupo, encargado, integrantes, UID propietario y fecha de creación; cada grupo genera un documento cuyo ID es el identificador grupal. Los datos se guardan solo cuando Firebase está configurado; el modo demo genera un identificador temporal y no persiste el registro.
+
+No se deben usar nombres reales hasta que la organización confirme finalidad, acceso, retención y eliminación de los datos. El formulario solicita confirmación de autorización para registrar los nombres. Las reglas limitan cada registro a 1–8 integrantes y no permiten lectura pública ni consultas de listado.
+
+El mapa incluye únicamente la entrada principal, el Hall principal, el Teatro Casa Blanca, el Salón Azul y el Edificio Hayek. Es un esquema interactivo no a escala: las posiciones son ilustrativas y requieren validación con un plano oficial antes de usarlo para navegación.
 
 ## Estado de producto
 
-Las respuestas P1–P5 ya están registradas en `docs/cliente/respuestas.md` y el PRD las refleja. Esta demo todavía no implementa la vista de administrador, el registro de grupos, el identificador grupal ni las solicitudes de cita/chat. Mantén visibles los datos de muestra hasta que se implementen y validen esos flujos; no presentes información ficticia como oficial.
+La demo cubre D1–D3: administración de agenda, retos y anuncios; formulario de grupos accesible por enlace/QR; y registro de grupos preformados con identificador grupal. No implementa D4–D5 (solicitudes a mentores ni vista de perfil del grupo). El contenido de muestra no es información oficial del evento.
 
-Siguen pendientes el contenido oficial del evento 2027, el plano, los campos y permisos de registro, las reglas de privacidad y el asset original de Nooby.
+Quedan pendientes la validación de privacidad y retención de datos, el plano oficial y ubicaciones exactas, el contenido oficial del evento y el asset original de Nooby.
