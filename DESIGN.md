@@ -1,0 +1,162 @@
+# DESIGN.md · Interact2Hack
+
+Sistema de diseño de la demo. Léelo antes de crear o modificar pantallas o componentes. La fuente para personas es [`docs/diseno/brand-board.html`](docs/diseno/brand-board.html); los tokens de la demo viven en `demo-app/src/theme.ts`.
+
+> **Estado:** propuesta del equipo, no aprobada por el cliente. No se encontró el archivo original de Nooby. No conviertas contenido provisional en información oficial.
+
+## 1. Principios
+
+1. **La marca ya tiene energía.** Usa negro, morado y lima del material oficial; no añadas colores decorativos.
+2. **Una señal a la vez.** El lima se reserva para una acción principal, selección, éxito o urgencia; no colorea bloques de texto largos.
+3. **Se entiende sin depender del color.** Etiqueta los estados con palabras y símbolos legibles.
+4. **La demo no se hace pasar por fuente oficial.** Marca el contenido de muestra y presenta errores si Firestore no tiene el documento esperado.
+5. **No inventes la identidad.** Usa los archivos originales del logo; integra Nooby solo cuando se reciba el asset original.
+
+## 2. Tokens
+
+Los valores coinciden con `demo-app/src/theme.ts` y el brand board. La tipografía procede de los archivos locales copiados a `docs/diseno/marca/` y `demo-app/assets/fonts/`.
+
+### Color
+
+| Token | Valor | Uso / contraste mínimo documentado |
+| --- | --- | --- |
+| `fondo` | `#050307` | Fondo principal |
+| `superficie` | `#0B0612` | Tarjetas y campos |
+| `superficieElevada` | `#100B18` | Barra de navegación y superficies agrupadas |
+| `tinta` | `#FFFFFF` | Texto primario; 20,5:1 sobre `fondo` |
+| `tintaSuave` | `#A6A3AA` | Texto secundario; 8,3:1 sobre `fondo` |
+| `morado` | `#A46CFB` | Marca, botón primario y foco; 6,0:1 sobre `fondo`; texto `#0B0612` sobre morado: 5,8:1 |
+| `moradoProfundo` | `#5B2BB5` | Acento de marca y fondos puntuales; no usar como texto sobre negro |
+| `lima` | `#5CF000` | Selección, acción destacada y dato clave; 13,6:1 sobre `fondo`; texto `#0B0612` sobre lima: 13,3:1 |
+| `borde` | `#4B4552` | Separadores y contornos; no usar para texto |
+| `exito` | `#5CF000` | Estado con texto «Éxito»; contraste con `fondo`: 13,6:1 |
+| `error` | `#FF6B6B` | Estado con texto y acción correctiva; contraste con `fondo`: 7,4:1 |
+| `aviso` | `#FFD166` | Aviso con texto explícito; contraste con `fondo`: 14,2:1 |
+
+No usar `moradoProfundo`, `borde` ni el color como único indicador de texto/estado. Los contrastes se calcularon para los pares indicados; verifica cualquier combinación nueva antes de usarla.
+
+### Espacio, forma y toque
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `espacio.xs` / `s` / `m` | 4 / 8 / 12 pt | Microespaciado, etiquetas y listas |
+| `espacio.l` / `xl` / `xxl` | 16 / 24 / 32 pt | Márgenes, bloques y separación de secciones |
+| `radio.control` | 8 pt | Botones, campos y chips |
+| `radio.tarjeta` | 14 pt | Tarjetas |
+| `radio.pastilla` | 999 pt | Etiquetas redondeadas |
+| `toque.minimo` | 44 × 44 pt | Botones, pestañas y objetivos interactivos |
+
+### Texto
+
+| Token | Fuente | Tamaño / interlineado | Uso |
+| --- | --- | --- | --- |
+| `texto.display` | Next Sphere Extra Bold | 34 / 40 | Portada y títulos breves |
+| `texto.titulo` | Groupe Bold | 28 / 34 | Título de pantalla |
+| `texto.subtitulo` | Groupe Bold | 18 / 24 | Título de tarjeta |
+| `texto.cuerpo` | Groupe Regular | 16 / 24 | Texto general y campos |
+| `texto.etiqueta` | Groupe Bold | 13 / 18 | Categoría, estado y navegación |
+| `texto.dato` | Groupe Bold | 14 / 20 | Hora, fecha y cifras |
+
+## 3. Componentes
+
+Todos los controles deben tener una etiqueta accesible, foco visible, área tocable mínima de 44 × 44 pt y estado legible.
+
+### `Boton`
+
+- Props: `label`, `onPress`, `variant: 'primary' | 'secondary' | 'text'`, `disabled?`, `loading?`.
+- Primario: fondo `morado`, texto `#0B0612`; secundario: borde morado y texto blanco; texto: sin caja.
+- `accessibilityRole="button"`; `loading` anuncia «Cargando» y desactiva la acción.
+
+### `CampoTexto`
+
+- Props: `label`, `value`, `onChangeText`, `error?`, `hint?`, `keyboardType?`.
+- Etiqueta persistente; error visible en texto, no solo con borde rojo. Altura mínima 44 pt.
+
+### `NavegacionPrincipal`
+
+- Pestañas: Agenda, Retos, Mapa, Anuncios y Aliados.
+- `accessibilityRole="tab"` y estado seleccionado anunciado. Perfil se abre desde el encabezado.
+- La pestaña activa usa texto y línea lima, no solo un cambio de color.
+
+### `TarjetaActividad`
+
+- Props: `time`, `title`, `place`, `state: 'past' | 'current' | 'upcoming'`.
+- Hora y ubicación separadas del título. El estado actual lleva texto «AHORA» y borde/acento lima.
+
+### `TarjetaReto`
+
+- Props: `title`, `category?`, `summary?`, `status`.
+- Mientras el cliente no confirme la publicación, mostrar «Contenido por confirmar»; no inventar una fecha de revelación.
+
+### `TarjetaAnuncio`
+
+- Props: `title`, `body`, `publishedAt?`, `urgent`.
+- Urgente añade texto «URGENTE» y acento lima; no simula notificaciones push.
+
+### `TarjetaAliado`
+
+- Props: `name`, `kind: 'sponsor' | 'mentor'`, `detail?`, `logo?`.
+- El logo de un auspiciante se presenta sin alteración; mentoría solo muestra campos confirmados.
+
+### `EstadoPantalla`
+
+- Props: `type: 'loading' | 'empty' | 'error'`, `message`, `action?`.
+- Carga anuncia «Cargando». Vacío explica qué falta. Error dice qué ocurrió y permite reintentar si la acción es segura.
+
+### `EstadoConexion`
+
+- Props: `mode: 'demo' | 'connected' | 'error'`, `message`.
+- Siempre explica si los datos son de muestra, vienen de Firebase o no pudieron cargarse. No presenta datos cacheados como recientes.
+
+## 4. Pantallas
+
+| Sección | Componentes y contenido |
+| --- | --- |
+| Splash | Logo original, título del evento y CTA. No mostrar un dibujo sustituto de Nooby; integrar la mascota original cuando se entregue. |
+| Registro | CampoTexto para los campos que apruebe el cliente; en la demo solo permite entrar al recorrido con datos locales no persistidos. |
+| Agenda | Encabezado, EstadoConexion y TarjetaActividad. Contenido de muestra marcado; fecha y horarios oficiales pendientes. |
+| Retos | Encabezado, EstadoConexion y TarjetaReto; reglas y fechas no se inventan. |
+| Mapa | Encabezado, EstadoConexion y EstadoPantalla hasta recibir el plano y sus puntos. |
+| Auspiciantes y mentores | Encabezado y TarjetaAliado; mostrar vacío o muestra claramente etiquetada. |
+| Anuncios | Encabezado, EstadoConexion y TarjetaAnuncio; sin generación de push. |
+| Perfil | Encabezado, datos locales de la sesión de demo y acción para volver a la portada; no mostrar QR hasta su aprobación. |
+
+## 5. Logo y Nooby
+
+- Utiliza `docs/diseno/marca/logo-i2h-v2.png` o `logo.png` tal como fueron entregados. No recolorear, deformar, recortar ni redibujar.
+- Mantén el área de protección de la guía de marca (X = altura del «2») y un ancho mínimo de pantalla de 96 px.
+- Fondos recomendados: `#050307` y `#0B0612`; usa morado profundo solo en elementos puntuales. Sobre foto debe haber tratamiento oscuro y contraste suficiente.
+- Nooby debe usarse como asset original, sin alterar. El archivo no está en los recursos disponibles; hasta recibirlo, deja indicado el pendiente en lugar de fabricar una mascota.
+
+## 6. Voz y textos
+
+- Tuteo, verbos concretos y frases breves: «Ver agenda», «Abrir mapa».
+- No uses «Ahora» o «Urgente» sin dato confirmado.
+- Vacío: «Todavía no hay anuncios publicados.»
+- Error: «No pudimos cargar el contenido. Revisa la conexión e inténtalo de nuevo.»
+- Modo demo: «Contenido de muestra; no es información oficial del evento.»
+
+## 7. Accesibilidad
+
+- Texto normal con contraste mínimo 4,5:1; los pares de texto principales de la tabla de tokens superan ese mínimo.
+- Objetivos táctiles de al menos 44 × 44 pt, etiquetas accesibles y orden de lectura lógico.
+- Comunica selección, urgencia, carga, vacío y error con palabras además del color.
+- Respeta tamaño de texto del sistema y no uses la mascota o el color como sustituto de instrucciones.
+
+## 8. Sí y no
+
+| Sí | No |
+| --- | --- |
+| Morado y lima usados como señales puntuales sobre negro | Añadir degradados o colores que compitan con el logo |
+| Etiquetar el contenido ficticio «Muestra» | Presentar horarios o personas inventadas como oficiales |
+| Mantener texto blanco o gris legible sobre fondos oscuros | Usar morado profundo o gris de borde para texto pequeño |
+| Logo y Nooby originales, con proporción intacta | Redibujar, recolorear o inventar la mascota |
+| Mostrar estado de conexión y errores explícitos | Ocultar errores tras un estado vacío o éxito |
+
+## 9. Decisiones pendientes
+
+- Respuestas del cliente a P1–P5 y aprobación de las ocho secciones, roles, MVP y métricas.
+- Archivo original de Nooby y confirmación de los fondos/tamaños permitidos para la app.
+- Confirmar licencia y redistribución de las fuentes Groupe y Next Sphere.
+- Recibir contenidos oficiales (agenda, retos, mapa, aliados, mentores y anuncios).
+- Confirmar Firebase project ID, estructura de datos y reglas de lectura; no habilitar escritura de datos personales en la demo.

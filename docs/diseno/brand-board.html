@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Propuesta de sistema de diseño para la app Interact2Hack 2027.">
+  <title>Interact2Hack · Brand board de la app</title>
+  <style>
+    @font-face{font-family:Groupe;src:url("marca/Groupe-Regular.otf") format("opentype");font-weight:400;font-display:swap}
+    @font-face{font-family:Groupe;src:url("marca/Groupe-Bold.otf") format("opentype");font-weight:700;font-display:swap}
+    @font-face{font-family:NextSphere;src:url("marca/NextSphere-ExtraBold.otf") format("opentype");font-weight:800;font-display:swap}
+    :root{
+      --fondo:#050307;--superficie:#0B0612;--elevada:#100B18;--tinta:#FFFFFF;--suave:#A6A3AA;
+      --morado:#A46CFB;--profundo:#5B2BB5;--lima:#5CF000;--borde:#4B4552;
+      --exito:#5CF000;--error:#FF6B6B;--aviso:#FFD166;
+      --xs:4px;--s:8px;--m:12px;--l:16px;--xl:24px;--xxl:32px;
+      --r-control:8px;--r-card:14px;--r-pill:999px;
+      --body:Groupe,Arial,sans-serif;--display:NextSphere,Groupe,Arial,sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.5 var(--body)}
+    a{color:var(--lima)}
+    .wrap{max-width:1120px;margin:auto;padding:0 20px}
+    .notice{background:#21172B;border-bottom:1px solid var(--borde);color:var(--aviso);padding:10px 0;font-size:14px}
+    header{padding:48px 0 42px;border-bottom:1px solid var(--borde);background:radial-gradient(ellipse at 82% 25%,#25143E 0,transparent 42%)}
+    .cover{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
+    .cover img{width:min(360px,34vw);height:auto;object-fit:contain}
+    h1,h2,h3,p{margin-top:0}
+    h1{font:800 clamp(36px,6vw,64px)/.98 var(--display);letter-spacing:.01em;margin-bottom:14px}
+    h2{font:800 30px/1.12 var(--display);margin-bottom:8px}
+    h3{font:700 19px/1.25 var(--body);margin-bottom:10px}
+    .lede{max-width:60ch;color:var(--suave);margin-bottom:0}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+    .tags span{border:1px solid var(--morado);border-radius:var(--r-pill);padding:4px 12px;color:var(--tinta);font-size:14px}
+    nav{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--borde)}
+    nav a{padding:8px 12px;border-radius:var(--r-control);color:var(--tinta);text-decoration:none;font-size:14px}
+    nav a:hover,nav a:focus-visible{outline:2px solid var(--lima);outline-offset:2px}
+    section{padding:36px 0;border-bottom:1px solid var(--borde)}
+    .intro{color:var(--suave);max-width:72ch;margin-bottom:22px}
+    .grid{display:grid;gap:16px}
+    .two{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+    .three{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+    .panel{background:var(--superficie);border:1px solid var(--borde);border-radius:var(--r-card);padding:16px}
+    .panel p:last-child{margin-bottom:0}
+    .brand-samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+    .brand-bg{min-height:145px;border-radius:var(--r-card);padding:20px;display:grid;place-items:center}
+    .brand-bg img{width:min(250px,90%);height:auto}
+    .black{background:var(--fondo)}.ink{background:var(--superficie)}.purple{background:var(--profundo)}
+    .brand-rules{margin:18px 0 0;padding-left:22px;color:var(--suave)}
+    .brand-rules li+li{margin-top:5px}
+    .pending{color:var(--aviso);border:1px dashed var(--aviso);border-radius:var(--r-control);padding:12px}
+    .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+    .swatch{overflow:hidden;background:var(--superficie);border:1px solid var(--borde);border-radius:var(--r-card)}
+    .chip{height:64px;padding:8px;display:flex;align-items:flex-end;font-size:13px;font-weight:700}
+    .meta{padding:10px 12px;color:var(--suave);font-size:13px}
+    .meta b{display:block;color:var(--tinta);font-size:14px}
+    code{font:12px/1.4 ui-monospace,Consolas,monospace;color:var(--tinta)}
+    table{width:100%;border-collapse:collapse;text-align:left}
+    th,td{padding:10px 12px;border-bottom:1px solid var(--borde);vertical-align:top}
+    th{color:var(--lima);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+    .scroll{overflow-x:auto}
+    .type-display{font:800 30px/1.1 var(--display)}
+    .type-title{font:700 24px/1.2 var(--body)}
+    .type-body{font:400 16px/1.5 var(--body)}
+    .type-label{font:700 13px/1.4 var(--body);letter-spacing:.04em}
+    .spacing{display:grid;gap:10px}
+    .space-row{display:grid;grid-template-columns:90px 1fr 44px;gap:10px;align-items:center;color:var(--suave);font-size:13px}
+    .space-bar{height:12px;background:var(--morado);border-radius:3px}
+    .radius-list{display:flex;gap:14px;flex-wrap:wrap}
+    .radius-sample{width:86px;height:60px;background:#1B1324;border:1px solid var(--morado);display:grid;place-items:center;color:var(--suave);font-size:12px}
+    .touch{display:flex;align-items:center;gap:12px;color:var(--suave)}
+    .touch-box{width:44px;height:44px;border:1px dashed var(--lima);border-radius:8px;display:grid;place-items:center}
+    .touch-box i{width:20px;height:20px;border-radius:50%;background:var(--morado)}
+    .button-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    button,.button{min-height:44px;padding:0 16px;border:1px solid var(--morado);border-radius:var(--r-control);font:700 16px var(--body)}
+    .primary{background:var(--morado);color:var(--superficie)}
+    .secondary{background:transparent;color:var(--tinta)}
+    .text-button{border-color:transparent;background:transparent;color:var(--lima)}
+    button:focus-visible{outline:3px solid var(--lima);outline-offset:2px}
+    .field label{display:block;font-weight:700;margin-bottom:5px}
+    .field input{width:100%;min-height:44px;padding:0 12px;background:var(--fondo);border:1px solid var(--suave);border-radius:var(--r-control);color:var(--tinta);font:16px var(--body)}
+    .field small{display:block;color:var(--suave);margin-top:5px}
+    .tabs{display:grid;grid-template-columns:repeat(5,1fr);background:var(--elevada);border:1px solid var(--borde);border-radius:var(--r-control)}
+    .tabs span{min-height:48px;display:grid;place-items:center;color:var(--suave);font-size:13px}
+    .tabs .selected{color:var(--lima);border-bottom:3px solid var(--lima)}
+    .activity{display:grid;grid-template-columns:60px 1fr;gap:10px;align-items:start;background:var(--elevada);border:1px solid var(--borde);border-radius:var(--r-card);padding:14px}
+    .time{font-weight:700;color:var(--lima);font-variant-numeric:tabular-nums}
+    .activity strong,.card-title{display:block;font-size:17px}
+    .subtle{font-size:14px;color:var(--suave)}
+    .chip-label{display:inline-block;padding:3px 9px;border-radius:var(--r-pill);background:#20152F;color:var(--morado);font-size:12px;font-weight:700}
+    .announcement{border-left:4px solid var(--lima)}
+    .state{padding:12px;border-radius:var(--r-control);background:var(--elevada);border:1px solid var(--borde)}
+    .state.error{border-color:var(--error)}.state.warning{border-color:var(--aviso)}
+    .phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;justify-items:center}
+    .phone-wrap{width:100%;max-width:300px}
+    .phone{height:590px;border:9px solid #25212A;border-radius:34px;background:var(--fondo);overflow:hidden;display:flex;flex-direction:column}
+    .statusbar{height:28px;flex:0 0 auto}
+    .phone-content{padding:12px;display:flex;flex:1;flex-direction:column;gap:12px;overflow:hidden}
+    .phone-content h3{font:800 23px/1.1 var(--display);margin:0}
+    .phone-content .activity{grid-template-columns:48px 1fr;padding:10px;gap:8px}
+    .phone-content .tabs{margin:0 -12px}
+    .phone-content .tabs span{font-size:10px;min-height:48px}
+    .phone-content .subtle{font-size:12px}
+    .splash{flex:1;background:radial-gradient(circle at 50% 35%,#24143B 0,transparent 48%);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px;gap:18px}
+    .splash img{width:190px;height:auto}
+    .splash h3{font:800 28px/1 var(--display);margin:0}
+    figure{margin:0}
+    figure img{width:100%;height:auto;display:block;border-radius:var(--r-control);border:1px solid var(--borde)}
+    figcaption{font-size:14px;color:var(--suave);margin-top:8px}
+    footer{padding:28px 0;color:var(--suave);font-size:14px}
+    @media(max-width:650px){.cover{grid-template-columns:1fr}.cover img{width:220px}.wrap{padding:0 16px}.phone{height:560px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <div class="notice"><div class="wrap"><strong>Propuesta de equipo · no aprobada por el cliente.</strong> Los datos del producto y del evento que no aparecen en la fuente se muestran como pendientes o como ejemplo.</div></div>
+  <header>
+    <div class="wrap cover">
+      <div>
+        <p class="type-label">Sistema visual · app móvil · 2027</p>
+        <h1>Interact2Hack</h1>
+        <p class="lede">Energía neón, lectura directa y contenido fácil de reconocer durante el evento.</p>
+        <div class="tags"><span>Enérgica</span><span>Futurista</span><span>Directa</span></div>
+      </div>
+      <img src="marca/logo-i2h-v2.png" alt="Logo original de Interact2Hack">
+    </div>
+  </header>
+  <main class="wrap">
+    <nav aria-label="Secciones del brand board">
+      <a href="#marca">Marca</a><a href="#color">Color</a><a href="#tipografia">Tipografía</a><a href="#forma">Espacio y forma</a><a href="#componentes">Componentes</a><a href="#pantallas">Pantallas</a><a href="#referencias">Referencias</a><a href="#voz">Voz</a>
+    </nav>
+
+    <section id="marca">
+      <p class="type-label">01 · Identidad</p><h2>Marca</h2>
+      <p class="intro">El logo se conserva como fue entregado. Se propone mostrarlo sobre negro/tinta y reservar el morado para fondos puntuales.</p>
+      <div class="brand-samples">
+        <div class="brand-bg black"><img src="marca/logo-i2h-v2.png" alt="Logo original sobre negro"></div>
+        <div class="brand-bg ink"><img src="marca/logo-i2h-v2.png" alt="Logo original sobre tinta"></div>
+        <div class="brand-bg purple"><img src="marca/logo-i2h-v2.png" alt="Logo original sobre morado profundo"></div>
+      </div>
+      <ul class="brand-rules">
+        <li>Ancho mínimo en pantalla: 96 px. Área libre: X = altura del «2».</li>
+        <li>No recolorear, deformar, recortar, rotar ni reconstruir el logo.</li>
+        <li>El archivo original de Nooby no aparece en los recursos localizados. No se fabrica una versión sustituta.</li>
+      </ul>
+      <p class="pending" style="margin-top:14px"><strong>Nooby · pendiente:</strong> colocar aquí el archivo original del cliente para completar las muestras de marca y el splash.</p>
+    </section>
+
+    <section id="color">
+      <p class="type-label">02 · Paleta</p><h2>Color</h2>
+      <p class="intro">La base reproduce los colores de la guía de Interact2Hack. Estados de éxito, error y aviso son semánticos; siempre llevan una etiqueta legible.</p>
+      <div class="swatches">
+        <div class="swatch"><div class="chip" style="background:#050307;color:#fff">Muestra Aa</div><div class="meta"><b>fondo</b><code>#050307</code><br>Fondo principal</div></div>
+        <div class="swatch"><div class="chip" style="background:#0B0612;color:#fff">Muestra Aa</div><div class="meta"><b>superficie</b><code>#0B0612</code><br>Tarjetas y campos</div></div>
+        <div class="swatch"><div class="chip" style="background:#A46CFB;color:#0B0612">Muestra Aa</div><div class="meta"><b>morado</b><code>#A46CFB</code><br>Marca y acción principal</div></div>
+        <div class="swatch"><div class="chip" style="background:#5B2BB5;color:#fff">Muestra Aa</div><div class="meta"><b>moradoProfundo</b><code>#5B2BB5</code><br>Fondo puntual; no texto sobre negro</div></div>
+        <div class="swatch"><div class="chip" style="background:#5CF000;color:#0B0612">Muestra Aa</div><div class="meta"><b>lima</b><code>#5CF000</code><br>Selección y señal importante</div></div>
+        <div class="swatch"><div class="chip" style="background:#050307;color:#A6A3AA">Texto secundario</div><div class="meta"><b>tintaSuave</b><code>#A6A3AA</code><br>Texto secundario</div></div>
+        <div class="swatch"><div class="chip" style="background:#050307;color:#5CF000">✓ Éxito</div><div class="meta"><b>exito</b><code>#5CF000</code><br>Texto lima / fondo negro</div></div>
+        <div class="swatch"><div class="chip" style="background:#050307;color:#FF6B6B">× Error</div><div class="meta"><b>error</b><code>#FF6B6B</code><br>Texto coral / fondo negro</div></div>
+        <div class="swatch"><div class="chip" style="background:#050307;color:#FFD166">! Aviso</div><div class="meta"><b>aviso</b><code>#FFD166</code><br>Texto ámbar / fondo negro</div></div>
+      </div>
+      <div class="scroll" style="margin-top:18px">
+        <table><thead><tr><th>Texto / fondo</th><th>Contraste</th><th>Uso</th></tr></thead><tbody>
+          <tr><td>Blanco <code>#FFFFFF</code> / fondo <code>#050307</code></td><td>20,5:1</td><td>Texto principal</td></tr>
+          <tr><td>Secundario <code>#A6A3AA</code> / fondo <code>#050307</code></td><td>8,3:1</td><td>Texto secundario</td></tr>
+          <tr><td>Morado <code>#A46CFB</code> / fondo <code>#050307</code></td><td>6,0:1</td><td>Texto/acento grande</td></tr>
+          <tr><td>Tinta <code>#0B0612</code> / morado <code>#A46CFB</code></td><td>5,8:1</td><td>Texto del botón morado</td></tr>
+          <tr><td>Tinta <code>#0B0612</code> / lima <code>#5CF000</code></td><td>13,3:1</td><td>Texto sobre señal lima</td></tr>
+          <tr><td>Coral <code>#FF6B6B</code> / fondo <code>#050307</code></td><td>7,4:1</td><td>Error con etiqueta</td></tr>
+          <tr><td>Ámbar <code>#FFD166</code> / fondo <code>#050307</code></td><td>14,2:1</td><td>Aviso con etiqueta</td></tr>
+        </tbody></table>
+      </div>
+    </section>
+
+    <section id="tipografia">
+      <p class="type-label">03 · Jerarquía</p><h2>Tipografía</h2>
+      <p class="intro">Se usan las fuentes locales incluidas en los recursos del equipo. Revisar la licencia antes de distribuir la app fuera del curso.</p>
+      <div class="scroll panel">
+        <table><thead><tr><th>Token</th><th>Fuente / tamaño</th><th>Uso</th><th>Muestra</th></tr></thead><tbody>
+          <tr><td>Display</td><td>Next Sphere Extra Bold · 34/40</td><td>Portada y titulares</td><td class="type-display">Siguiente señal</td></tr>
+          <tr><td>Título</td><td>Groupe Bold · 28/34</td><td>Título de pantalla</td><td class="type-title">Agenda del evento</td></tr>
+          <tr><td>Cuerpo</td><td>Groupe Regular · 16/24</td><td>Lectura y campos</td><td class="type-body">Consulta la información disponible.</td></tr>
+          <tr><td>Etiqueta</td><td>Groupe Bold · 13/18</td><td>Estado y categoría</td><td class="type-label">CONTENIDO DE MUESTRA</td></tr>
+          <tr><td>Dato</td><td>Groupe Bold · 14/20</td><td>Hora y cifras</td><td class="type-body" style="font-weight:700;font-variant-numeric:tabular-nums">10:30 · 2027</td></tr>
+        </tbody></table>
+      </div>
+    </section>
+
+    <section id="forma">
+      <p class="type-label">04 · Ritmo</p><h2>Espacio y forma</h2>
+      <div class="grid two">
+        <div class="panel"><h3>Escala de espacio · pt</h3><div class="spacing">
+          <div class="space-row"><span>xs</span><i class="space-bar" style="width:4px"></i><code>4</code></div>
+          <div class="space-row"><span>s</span><i class="space-bar" style="width:8px"></i><code>8</code></div>
+          <div class="space-row"><span>m</span><i class="space-bar" style="width:12px"></i><code>12</code></div>
+          <div class="space-row"><span>l</span><i class="space-bar" style="width:16px"></i><code>16</code></div>
+          <div class="space-row"><span>xl</span><i class="space-bar" style="width:24px"></i><code>24</code></div>
+          <div class="space-row"><span>xxl</span><i class="space-bar" style="width:32px"></i><code>32</code></div>
+        </div></div>
+        <div class="panel"><h3>Radios y toque</h3>
+          <div class="radius-list"><div class="radius-sample" style="border-radius:8px">control · 8</div><div class="radius-sample" style="border-radius:14px">tarjeta · 14</div><div class="radius-sample" style="border-radius:999px">pastilla</div></div>
+          <p class="touch" style="margin:18px 0 0"><span class="touch-box"><i></i></span>Área interactiva mínima: 44 × 44 pt</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="componentes">
+      <p class="type-label">05 · Biblioteca</p><h2>Componentes</h2>
+      <p class="intro">Muestras de referencia, no controles funcionales. Las variantes deben conservar contraste, etiqueta accesible y área táctil mínima.</p>
+      <div class="grid two">
+        <div class="panel"><h3>Botones</h3><div class="button-row"><button class="primary">Ver agenda</button><button class="secondary">Secundario</button><button class="text-button">Ver más</button></div></div>
+        <div class="panel field"><h3>Campo de texto</h3><label for="correo">Correo</label><input id="correo" type="email" placeholder="tu@correo.com"><small>Ayuda visible; el error se anuncia con texto.</small></div>
+        <div class="panel"><h3>Navegación principal</h3><div class="tabs" role="tablist" aria-label="Secciones de muestra"><span class="selected" role="tab" aria-selected="true">Agenda</span><span role="tab">Retos</span><span role="tab">Mapa</span><span role="tab">Avisos</span><span role="tab">Aliados</span></div></div>
+        <div class="activity"><span class="time">10:30</span><div><span class="chip-label">EJEMPLO</span><strong>Actividad de muestra</strong><span class="subtle">Lugar por confirmar</span></div></div>
+        <div class="panel"><h3>Tarjeta de reto</h3><span class="chip-label">CONTENIDO POR CONFIRMAR</span><p class="card-title">Reto de muestra</p><p class="subtle">Descripción y reglas pendientes del cliente.</p></div>
+        <div class="panel announcement"><h3>Tarjeta de anuncio</h3><span class="chip-label">URGENTE · EJEMPLO</span><p class="card-title">Aviso de muestra</p><p class="subtle">Mensaje de ejemplo, no es un anuncio del evento.</p></div>
+        <div class="panel"><h3>Tarjeta de auspiciante</h3><p class="card-title">Marca por confirmar</p><p class="subtle">Logo y nivel pendientes.</p></div>
+        <div class="panel"><h3>Tarjeta de mentor</h3><p class="card-title">Perfil por confirmar</p><p class="subtle">Especialidad y disponibilidad pendientes.</p></div>
+        <div class="state"><strong>Cargando</strong><p class="subtle">Cargando contenido del evento…</p></div>
+        <div class="state"><strong>Vacío</strong><p class="subtle">Todavía no hay anuncios publicados.</p></div>
+        <div class="state error"><strong>Error</strong><p class="subtle">No pudimos cargar el contenido. Revisa la conexión e inténtalo de nuevo.</p></div>
+      </div>
+    </section>
+
+    <section id="pantallas">
+      <p class="type-label">06 · Aplicación</p><h2>Pantallas de ejemplo</h2>
+      <p class="intro">Maquetas a tamaño de teléfono hechas con los componentes anteriores. Agenda y anuncios llevan contenido explícitamente ficticio. Nooby no se representa porque falta el archivo oficial.</p>
+      <div class="phones">
+        <div class="phone-wrap"><div class="phone"><div class="statusbar"></div><div class="splash"><img src="marca/logo-i2h-v2.png" alt="Logo original de Interact2Hack"><h3>Interact2Hack</h3><p class="subtle">Nooby: asset original pendiente</p><button class="primary">Entrar a la demo</button></div></div><p class="subtle" style="text-align:center;margin-top:8px">Splash · marca fija, mascota pendiente</p></div>
+        <div class="phone-wrap"><div class="phone"><div class="statusbar"></div><div class="phone-content"><span class="chip-label">MODO DEMO</span><h3>Agenda</h3><p class="subtle">No es la agenda oficial.</p><div class="activity"><span class="time">10:30</span><div><span class="chip-label">EJEMPLO</span><strong>Bienvenida</strong><span class="subtle">Lugar por confirmar</span></div></div><div class="activity"><span class="time">12:00</span><div><span class="chip-label">EJEMPLO</span><strong>Inicio de retos</strong><span class="subtle">Lugar por confirmar</span></div></div><div style="flex:1"></div><div class="tabs"><span class="selected">Agenda</span><span>Retos</span><span>Mapa</span><span>Avisos</span><span>Aliados</span></div></div></div><p class="subtle" style="text-align:center;margin-top:8px">Agenda · tarjeta y navegación</p></div>
+        <div class="phone-wrap"><div class="phone"><div class="statusbar"></div><div class="phone-content"><span class="chip-label">MODO DEMO</span><h3>Anuncios</h3><div class="state"><strong>Sin anuncios oficiales</strong><p class="subtle">Los avisos aparecerán cuando la organización publique contenido.</p></div><div class="panel announcement"><span class="chip-label">EJEMPLO</span><p class="card-title">Aviso de muestra</p><p class="subtle">No es información oficial.</p></div><div style="flex:1"></div><div class="tabs"><span>Agenda</span><span>Retos</span><span>Mapa</span><span class="selected">Avisos</span><span>Aliados</span></div></div></div><p class="subtle" style="text-align:center;margin-top:8px">Anuncios · vacío y tarjeta</p></div>
+      </div>
+    </section>
+
+    <section id="referencias">
+      <p class="type-label">07 · Contexto visual</p><h2>Referencias</h2>
+      <p class="intro">Imágenes del Interact2Hack 2026 incluidas en los recursos del equipo. Se toman como referencias del ambiente físico; no son pantallas ni requisitos del evento 2027.</p>
+      <div class="grid three">
+        <figure class="panel"><img src="referencias/referencia-escenario-2026.jpg" alt="Escenario del Interact2Hack 2026"><figcaption><strong>Escenario · no-app.</strong> Contraste de escenario oscuro y señal visual morada/lima. No define el montaje 2027.</figcaption></figure>
+        <figure class="panel"><img src="referencias/referencia-reconocimiento-2026.jpg" alt="Reconocimiento en el Interact2Hack 2026"><figcaption><strong>Reconocimiento.</strong> Un acento puede destacar un momento; no confirma premios ni procesos en la app.</figcaption></figure>
+        <figure class="panel"><img src="referencias/referencia-comunidad-2026.jpg" alt="Participantes reunidos en el Interact2Hack 2026"><figcaption><strong>Comunidad.</strong> Referencia de experiencia colectiva; no confirma aforo 2027 ni roles digitales.</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="voz">
+      <p class="type-label">08 · Escritura</p><h2>Voz</h2>
+      <div class="scroll panel"><table><thead><tr><th>Situación</th><th>Texto propuesto</th><th>Regla</th></tr></thead><tbody>
+        <tr><td>Acción</td><td>«Ver agenda»</td><td>Verbo concreto, sin «Aceptar» genérico.</td></tr>
+        <tr><td>Vacío</td><td>«Todavía no hay anuncios publicados.»</td><td>Explica qué falta, sin culpar.</td></tr>
+        <tr><td>Error</td><td>«No pudimos cargar el contenido. Revisa la conexión e inténtalo de nuevo.»</td><td>Qué ocurrió y qué puede hacer la persona.</td></tr>
+        <tr><td>Contenido demo</td><td>«Contenido de muestra; no es información oficial del evento.»</td><td>Mantener la distinción visible.</td></tr>
+      </tbody></table></div>
+    </section>
+  </main>
+  <footer class="wrap">Interact2Hack · Brand board propuesto por el equipo · Requiere revisión del equipo y validación de datos del cliente.</footer>
+</body>
+</html>
