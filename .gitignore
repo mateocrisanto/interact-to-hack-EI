@@ -1,0 +1,17 @@
+# Local source material; only the selected, optimized references and brand files are copied into docs/.
+/recursos/
+
+# Expo and Node
+**/node_modules/
+**/.expo/
+**/dist/
+**/web-build/
+
+# Local Firebase configuration
+demo-app/.env*
+!demo-app/.env.example
+
+# Local editor and OS files
+demo-app/.claude/
+.DS_Store
+Thumbs.db
