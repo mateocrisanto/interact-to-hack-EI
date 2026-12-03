@@ -45,7 +45,7 @@ La app escucha `events/i2h2027`. El documento debe tener estos seis campos, todo
 }
 ```
 
-El esquema es una decisión de implementación, no una regla del cliente. Los administradores pueden crear o editar agenda, retos y anuncios desde la app. El registro guarda nombre del grupo, encargado, integrantes, UID propietario y fecha de creación; cada grupo genera un documento cuyo ID es el identificador grupal.
+El esquema es una decisión de implementación, no una regla del cliente. Los administradores pueden crear o editar agenda, retos y anuncios desde la app. El panel muestra un resumen de conteos y organiza la edición en pestañas por sección. El registro guarda nombre del grupo, encargado, integrantes, UID propietario y fecha de creación; cada grupo genera un documento cuyo ID es el identificador grupal.
 
 D4 agrega estas colecciones:
 

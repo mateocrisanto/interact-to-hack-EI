@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { getDoc, doc } from 'firebase/firestore';
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut, type User } from 'firebase/auth';
-import { AppButton, Body, Card, Field, Heading, ScreenFrame, StateMessage } from '../components/ui';
+import { AppButton, Body, Card, Field, Heading, Label, ScreenFrame, StateMessage } from '../components/ui';
 import { AdminContentEditor } from '../components/AdminContentEditor';
 import { auth, firebaseConfigured, firestore } from '../lib/firebase';
 import {
@@ -19,7 +19,7 @@ type AccessState = 'signed-out' | 'checking' | 'admin' | 'denied';
 export default function AdminScreen() {
   const status = useEventContent();
   const updateDemoContent = useUpdateDemoContent();
-  const [access, setAccess] = useState<AccessState>('signed-out');
+  const [access, setAccess] = useState<AccessState>(firebaseConfigured ? 'checking' : 'signed-out');
   const [user, setUser] = useState<User | null>(null);
   const [demoEditorOpen, setDemoEditorOpen] = useState(false);
   const [email, setEmail] = useState('');
@@ -136,7 +136,7 @@ export default function AdminScreen() {
   return (
     <ScreenFrame status={status.mode} title="Administración">
       <Body muted>
-        Vista dentro de la app para administrar agenda, retos y anuncios. El registro de grupos también está disponible para el encargado o un administrador.
+        Gestiona la información del evento y el registro de grupos desde un acceso reservado al equipo organizador.
       </Body>
 
       {authError ? <StateMessage error title="No se pudo verificar el acceso" message={authError} /> : null}
@@ -153,25 +153,30 @@ export default function AdminScreen() {
       ) : null}
 
       {firebaseConfigured && access === 'signed-out' ? (
-        <Card>
-          <Heading>Acceso de administración</Heading>
-          <Body muted>Inicia sesión con una cuenta habilitada como administradora.</Body>
-          <Field
-            keyboardType="email-address"
-            label="Correo"
-            onChangeText={setEmail}
-            placeholder="admin@evento.com"
-            value={email}
-          />
-          <Field
-            label="Contraseña"
-            onChangeText={setPassword}
-            placeholder="Contraseña"
-            secureTextEntry
-            value={password}
-          />
-          <AppButton label="Iniciar sesión" onPress={() => void logIn()} />
-        </Card>
+        <View style={styles.accessPanel}>
+          <Card accent>
+            <Label tone="lime">PANEL DEL EQUIPO ORGANIZADOR</Label>
+            <Heading>Acceso de administración</Heading>
+            <Body muted>
+              Inicia sesión con una cuenta habilitada. La creación de cuentas y la asignación de permisos se gestionan fuera de la app.
+            </Body>
+            <Field
+              keyboardType="email-address"
+              label="Correo"
+              onChangeText={setEmail}
+              placeholder="admin@evento.com"
+              value={email}
+            />
+            <Field
+              label="Contraseña"
+              onChangeText={setPassword}
+              placeholder="Contraseña"
+              secureTextEntry
+              value={password}
+            />
+            <AppButton label="Entrar al panel" onPress={() => void logIn()} />
+          </Card>
+        </View>
       ) : null}
 
       {access === 'checking' ? (
@@ -240,6 +245,11 @@ function errorMessage(error: unknown): string {
 }
 
 const styles = StyleSheet.create({
+  accessPanel: {
+    width: '100%',
+    maxWidth: 620,
+    alignSelf: 'center',
+  },
   logout: {
     gap: theme.spacing.s,
   },

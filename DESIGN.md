@@ -128,7 +128,7 @@ Todos los controles deben tener una etiqueta accesible, foco visible, área toca
 | Anuncios | Encabezado, EstadoConexion y TarjetaAnuncio. La vista de administrador dentro de la app permite cargar y editar anuncios; no simular notificaciones push. |
 | Perfil | Pedir el ID grupal y mostrar el ID, nombre del grupo, encargado e integrantes registrados. No asignar identificadores personales ni generar QR individuales. El ID es una credencial compartida; indicarlo antes de consultar el perfil. |
 
-La vista de administrador y la bandeja de mentores son accesos dentro de la app, no secciones públicas adicionales. La demo exige cuentas vinculadas a roles de Firebase; la matriz definitiva de permisos debe aprobarse con la organización.
+La vista de administrador y la bandeja de mentores son accesos dentro de la app, no secciones públicas adicionales. El panel administrativo muestra conteos de agenda, retos y anuncios y organiza la edición en pestañas accesibles; los cambios se publican al guardar. La demo exige cuentas vinculadas a roles de Firebase; la matriz definitiva de permisos debe aprobarse con la organización.
 
 ## 5. Logo y Nooby
 

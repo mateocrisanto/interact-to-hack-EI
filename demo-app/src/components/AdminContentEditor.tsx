@@ -23,13 +23,42 @@ const tabs: { id: EditorTab; label: string }[] = [
 
 export function AdminContentEditor(props: Props) {
   const [activeTab, setActiveTab] = useState<EditorTab>('agenda');
+  const counts = {
+    agenda: props.content.agenda.length,
+    challenges: props.content.challenges.length,
+    announcements: props.content.announcements.length,
+  };
+  const summary = [
+    { label: 'Actividades', value: counts.agenda },
+    { label: 'Retos', value: counts.challenges },
+    { label: 'Anuncios', value: counts.announcements },
+  ];
 
   return (
     <View style={styles.container}>
-      <Body muted>La vista de muestra solo modifica contenido local. Con Firebase, los cambios se publican al guardar.</Body>
-      <View style={styles.tabs}>
+      <View style={styles.overview}>
+        <Label tone="lime">CONTENIDO DEL EVENTO</Label>
+        <Heading>Resumen editorial</Heading>
+        <Body muted>
+          La vista de muestra guarda cambios solo en esta sesión. En Firebase, cada sección se publica al guardar.
+        </Body>
+        <View accessibilityLabel="Resumen de contenido publicado" style={styles.summaryGrid}>
+          {summary.map((item) => (
+            <View key={item.label} style={styles.summaryCard}>
+              <Text style={styles.summaryValue}>{item.value}</Text>
+              <Text style={styles.summaryLabel}>{item.label}</Text>
+            </View>
+          ))}
+        </View>
+      </View>
+      <View accessibilityRole="tablist" style={styles.tabs}>
         {tabs.map((tab) => (
           <Pressable
+            accessibilityLabel={
+              tab.id === 'groups'
+                ? tab.label
+                : `${tab.label}, ${counts[tab.id]} ${counts[tab.id] === 1 ? 'elemento' : 'elementos'}`
+            }
             accessibilityRole="tab"
             accessibilityState={{ selected: activeTab === tab.id }}
             key={tab.id}
@@ -37,6 +66,13 @@ export function AdminContentEditor(props: Props) {
             style={[styles.tab, activeTab === tab.id && styles.selectedTab]}
           >
             <Text style={[styles.tabLabel, activeTab === tab.id && styles.selectedTabLabel]}>{tab.label}</Text>
+            {tab.id !== 'groups' ? (
+              <View style={[styles.tabCount, activeTab === tab.id && styles.selectedTabCount]}>
+                <Text style={[styles.tabCountText, activeTab === tab.id && styles.selectedTabCountText]}>
+                  {counts[tab.id]}
+                </Text>
+              </View>
+            ) : null}
           </Pressable>
         ))}
       </View>
@@ -364,14 +400,50 @@ const styles = StyleSheet.create({
   container: {
     gap: theme.spacing.m,
   },
+  overview: {
+    gap: theme.spacing.s,
+  },
+  summaryGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: theme.spacing.s,
+  },
+  summaryCard: {
+    flexGrow: 1,
+    flexBasis: '30%',
+    minWidth: 96,
+    minHeight: 84,
+    justifyContent: 'center',
+    gap: theme.spacing.xs,
+    padding: theme.spacing.m,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+    borderRadius: theme.radius.control,
+    backgroundColor: theme.colors.surface,
+  },
+  summaryValue: {
+    color: theme.colors.lime,
+    fontSize: 24,
+    fontWeight: '700',
+  },
+  summaryLabel: {
+    color: theme.colors.muted,
+    fontSize: 12,
+    fontWeight: '700',
+  },
   tabs: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: theme.spacing.xs,
   },
   tab: {
+    flexGrow: 1,
+    flexBasis: 132,
     minHeight: theme.touchTarget,
-    justifyContent: 'center',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: theme.spacing.s,
     paddingHorizontal: theme.spacing.m,
     borderWidth: 1,
     borderColor: theme.colors.border,
@@ -387,6 +459,26 @@ const styles = StyleSheet.create({
   },
   selectedTabLabel: {
     color: theme.colors.lime,
+  },
+  tabCount: {
+    minWidth: 24,
+    height: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: theme.spacing.xs,
+    borderRadius: theme.radius.pill,
+    backgroundColor: theme.colors.elevated,
+  },
+  selectedTabCount: {
+    backgroundColor: theme.colors.deepPurple,
+  },
+  tabCountText: {
+    color: theme.colors.muted,
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  selectedTabCountText: {
+    color: theme.colors.text,
   },
   editor: {
     gap: theme.spacing.m,

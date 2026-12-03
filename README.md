@@ -10,7 +10,7 @@
 - [`docs/prd/interact2hack.md`](docs/prd/interact2hack.md): PRD actualizado con las decisiones D1–D5 y sus puntos abiertos.
 - [`docs/diseno/BRIEF.md`](docs/diseno/BRIEF.md), [`docs/diseno/referencias/`](docs/diseno/referencias/) y [`docs/diseno/brand-board.html`](docs/diseno/brand-board.html): propuesta visual y referencias del evento 2026.
 - [`DESIGN.md`](DESIGN.md): instrucciones visuales para el agente.
-- [`demo-app/`](demo-app/): demo Expo con mapa esquemático, registro abierto de grupos y flujos D1–D4 de administración y mentoría.
+- [`demo-app/`](demo-app/): demo Expo con mapa esquemático, registro abierto de grupos y flujos D1–D5 de administración, mentoría y perfil grupal.
 
 ## Abrir el brand board
 
