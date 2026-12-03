@@ -1,9 +1,108 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function validEvent(data) {
+      return data.keys().hasOnly([
+          'agenda',
+          'challenges',
+          'places',
+          'sponsors',
+          'mentors',
+          'announcements'
+        ]) &&
+        data.keys().hasAll([
+          'agenda',
+          'challenges',
+          'places',
+          'sponsors',
+          'mentors',
+          'announcements'
+        ]) &&
+        data.agenda is list && data.agenda.size() <= 100 &&
+        data.challenges is list && data.challenges.size() <= 100 &&
+        data.places is list && data.places.size() <= 100 &&
+        data.sponsors is list && data.sponsors.size() <= 100 &&
+        data.mentors is list && data.mentors.size() <= 100 &&
+        data.announcements is list && data.announcements.size() <= 100;
+    }
+
+    function validMemberAt(members, index) {
+      return members.size() <= index ||
+        (members[index] is string &&
+          members[index].size() >= 2 &&
+          members[index].size() <= 80);
+    }
+
+    function validMembers(members) {
+      return members is list &&
+        members.size() >= 1 &&
+        members.size() <= 8 &&
+        validMemberAt(members, 0) &&
+        validMemberAt(members, 1) &&
+        validMemberAt(members, 2) &&
+        validMemberAt(members, 3) &&
+        validMemberAt(members, 4) &&
+        validMemberAt(members, 5) &&
+        validMemberAt(members, 6) &&
+        validMemberAt(members, 7);
+    }
+
+    function validGroup(data) {
+      return data.keys().hasOnly([
+          'groupName',
+          'leaderName',
+          'memberNames',
+          'ownerUid',
+          'createdAt'
+        ]) &&
+        data.keys().hasAll([
+          'groupName',
+          'leaderName',
+          'memberNames',
+          'ownerUid',
+          'createdAt'
+        ]) &&
+        data.groupName is string &&
+        data.groupName.size() >= 2 &&
+        data.groupName.size() <= 80 &&
+        data.leaderName is string &&
+        data.leaderName.size() >= 2 &&
+        data.leaderName.size() <= 80 &&
+        validMembers(data.memberNames) &&
+        data.ownerUid == request.auth.uid &&
+        data.createdAt == request.time;
+    }
+
     match /events/i2h2027 {
       allow read: if true;
-      allow write: if false;
+      allow create: if isAdmin() && validEvent(request.resource.data);
+      allow update: if isAdmin() && validEvent(request.resource.data);
+      allow delete: if false;
+    }
+
+    match /admins/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    match /groups/{groupId} {
+      allow get: if isAdmin() ||
+        (signedIn() && resource.data.ownerUid == request.auth.uid);
+      allow list: if false;
+      allow create: if signedIn() &&
+        (isAdmin() || request.auth.token.firebase.sign_in_provider == 'anonymous') &&
+        validGroup(request.resource.data);
+      allow update: if false;
+      allow delete: if isAdmin();
     }
 
     match /{document=**} {

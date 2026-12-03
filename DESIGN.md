@@ -114,10 +114,10 @@ Todos los controles deben tener una etiqueta accesible, foco visible, área toca
 | Sección | Componentes y contenido |
 | --- | --- |
 | Splash | Logo original, título del evento y CTA. No mostrar un dibujo sustituto de Nooby; integrar la mascota original cuando se entregue. |
-| Registro | Permitir acceso mediante enlace o QR y registrar grupos formados fuera de la app por su encargado o un administrador. No inventar campos; la demo actual solo permite entrar al recorrido con datos locales no persistidos. |
+| Registro | Permitir acceso mediante enlace o QR y registrar grupos formados fuera de la app por su encargado o un administrador. La demo recoge nombre de grupo, encargado e integrantes, y muestra un identificador al guardar; no usar datos personales reales hasta confirmar política y retención. |
 | Agenda | Encabezado, EstadoConexion y TarjetaActividad. La vista de administrador dentro de la app permite cargar y editar la agenda; el contenido de muestra se marca y los horarios oficiales siguen pendientes. |
 | Retos | Encabezado, EstadoConexion y TarjetaReto. La vista de administrador dentro de la app permite cargar y editar retos; reglas y fechas no se inventan. |
-| Mapa | Encabezado, EstadoConexion y EstadoPantalla hasta recibir el plano y sus puntos. |
+| Mapa | Mapa esquemático interactivo con cinco puntos seleccionables: entrada principal, Hall principal, Teatro Casa Blanca, Salón Azul y Edificio Hayek. Las posiciones son ilustrativas, no a escala ni verificadas; no presentarlas como rutas de navegación. |
 | Auspiciantes y mentores | Encabezado y TarjetaAliado; las tarjetas de mentor permiten solicitar una cita presencial o abrir un chat. No ofrecer contacto con auspiciantes como función confirmada. |
 | Anuncios | Encabezado, EstadoConexion y TarjetaAnuncio. La vista de administrador dentro de la app permite cargar y editar anuncios; no simular notificaciones push. |
 | Perfil | Mostrar el identificador del grupo y la información básica de sus integrantes cuando esos datos estén disponibles. No asignar identificadores personales ni convertir el QR de acceso al registro en una credencial individual. |
@@ -165,4 +165,6 @@ La vista de administrador es una variante de acceso dentro de la app, no una sec
 - Archivo original de Nooby y confirmación de los fondos/tamaños permitidos para la app.
 - Confirmar licencia y redistribución de las fuentes Groupe y Next Sphere.
 - Recibir contenidos oficiales (agenda, retos, mapa, aliados, mentores y anuncios).
-- Confirmar Firebase project ID, estructura de datos y reglas de acceso antes de implementar escrituras o datos personales.
+- Validar finalidad, permisos, retención y eliminación de los nombres de grupo antes de usar datos reales.
+- Confirmar estructura de datos y reglas de acceso con la organización antes de desplegarlas en su proyecto Firebase.
+- Validar en un plano oficial la posición de los cinco puntos del mapa.

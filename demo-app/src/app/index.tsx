@@ -1,5 +1,5 @@
 import { Image, StyleSheet, Text, View } from 'react-native';
-import { router } from 'expo-router';
+import { router, type Href } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppButton, Body, Label } from '../components/ui';
 import { theme } from '../theme';
@@ -20,6 +20,11 @@ export default function SplashScreen() {
         <Label tone="lime">NOOBY · ASSET ORIGINAL PENDIENTE</Label>
         <Body muted>Esta demo no sustituye ni redibuja la mascota del cliente.</Body>
         <AppButton label="Continuar a la demo" onPress={() => router.push('/registro')} />
+        <AppButton
+          label="Acceso de administración"
+          onPress={() => router.push('/admin' as Href)}
+          variant="secondary"
+        />
       </View>
     </SafeAreaView>
   );

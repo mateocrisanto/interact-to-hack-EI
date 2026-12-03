@@ -7,7 +7,7 @@ import type { ContentStatus } from '../providers/EventContentProvider';
 
 type ScreenFrameProps = PropsWithChildren<{
   title: string;
-  status: ContentStatus['mode'];
+  status: ContentStatus['mode'] | 'local';
   showProfile?: boolean;
 }>;
 
@@ -43,17 +43,26 @@ export function ScreenFrame({ title, status, showProfile = true, children }: Scr
   );
 }
 
-export function StatusBanner({ mode }: { mode: ContentStatus['mode'] }) {
+export function StatusBanner({ mode }: { mode: ContentStatus['mode'] | 'local' }) {
   const label =
-    mode === 'demo'
-      ? 'MODO DEMO · Contenido de muestra; no es información oficial.'
-      : mode === 'connected'
-        ? 'FIRESTORE · Contenido cargado desde el proyecto configurado.'
-        : mode === 'error'
-          ? 'ERROR · No se pudo cargar el contenido.'
-          : 'CARGANDO · Consultando el contenido del evento.';
+    mode === 'local'
+      ? 'MAPA ESQUEMÁTICO · Ubicaciones relativas no verificadas.'
+      : mode === 'demo'
+        ? 'MODO DEMO · Contenido de muestra; no es información oficial.'
+        : mode === 'connected'
+          ? 'FIRESTORE · Contenido cargado desde el proyecto configurado.'
+          : mode === 'error'
+            ? 'ERROR · No se pudo cargar el contenido.'
+            : 'CARGANDO · Consultando el contenido del evento.';
 
-  const color = mode === 'error' ? theme.colors.error : mode === 'connected' ? theme.colors.lime : theme.colors.warning;
+  const color =
+    mode === 'error'
+      ? theme.colors.error
+      : mode === 'connected'
+        ? theme.colors.lime
+        : mode === 'local'
+          ? theme.colors.purple
+          : theme.colors.warning;
   return (
     <View accessibilityRole="alert" style={[styles.statusBanner, { borderColor: color }]}>
       <Text style={[styles.statusText, { color }]}>{label}</Text>
@@ -65,19 +74,24 @@ export function AppButton({
   label,
   onPress,
   variant = 'primary',
+  disabled = false,
 }: {
   label: string;
   onPress: () => void;
   variant?: 'primary' | 'secondary';
+  disabled?: boolean;
 }) {
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityState={{ disabled }}
+      disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
         variant === 'primary' ? styles.primaryButton : styles.secondaryButton,
-        pressed && styles.buttonPressed,
+        disabled && styles.buttonDisabled,
+        pressed && !disabled && styles.buttonPressed,
       ]}
     >
       <Text style={variant === 'primary' ? styles.primaryButtonText : styles.secondaryButtonText}>{label}</Text>
@@ -91,12 +105,16 @@ export function Field({
   onChangeText,
   placeholder,
   keyboardType,
+  multiline = false,
+  secureTextEntry = false,
 }: {
   label: string;
   value: string;
   onChangeText: (value: string) => void;
   placeholder: string;
   keyboardType?: 'default' | 'email-address';
+  multiline?: boolean;
+  secureTextEntry?: boolean;
 }) {
   return (
     <View style={styles.field}>
@@ -105,10 +123,13 @@ export function Field({
         accessibilityLabel={label}
         autoCapitalize={keyboardType === 'email-address' ? 'none' : 'words'}
         keyboardType={keyboardType}
+        multiline={multiline}
         onChangeText={onChangeText}
         placeholder={placeholder}
         placeholderTextColor={theme.colors.muted}
-        style={styles.input}
+        secureTextEntry={secureTextEntry}
+        style={[styles.input, multiline && styles.multilineInput]}
+        textAlignVertical={multiline ? 'top' : 'center'}
         value={value}
       />
     </View>
@@ -232,6 +253,9 @@ const styles = StyleSheet.create({
   buttonPressed: {
     opacity: 0.8,
   },
+  buttonDisabled: {
+    opacity: 0.55,
+  },
   primaryButtonText: {
     color: theme.colors.surface,
     fontWeight: '700',
@@ -259,6 +283,10 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.surface,
     color: theme.colors.text,
     fontSize: 16,
+  },
+  multilineInput: {
+    minHeight: 112,
+    paddingVertical: theme.spacing.m,
   },
   card: {
     gap: theme.spacing.s,

@@ -1,68 +1,50 @@
-import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { AppButton, Body, Field, Heading, Label } from '../components/ui';
+import * as Linking from 'expo-linking';
+import QRCode from 'react-native-qrcode-svg';
+import { StyleSheet, Text, View } from 'react-native';
+import { AppButton, Body, Card, Heading, Label, ScreenFrame } from '../components/ui';
+import { GroupRegistrationForm } from '../components/GroupRegistrationForm';
+import { useEventContent } from '../providers/EventContentProvider';
 import { theme } from '../theme';
 
-export default function RegistrationPreviewScreen() {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [team, setTeam] = useState('');
+export default function RegistrationScreen() {
+  const status = useEventContent();
+  const configuredUrl = process.env.EXPO_PUBLIC_REGISTRATION_URL?.trim();
+  const registrationUrl = configuredUrl || Linking.createURL('registro');
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <View style={styles.content}>
-        <Label tone="lime">REGISTRO · VISTA DEMO</Label>
-        <Text accessibilityRole="header" style={styles.title}>
-          Antes de entrar
-        </Text>
-        <Body muted>
-          El cliente aún no confirma quién puede registrarse ni qué datos solicitar. Estos campos son solo una
-          muestra visual y no se guardan ni se envían.
-        </Body>
-        <Field label="Nombre (muestra)" onChangeText={setName} placeholder="Tu nombre" value={name} />
-        <Field
-          keyboardType="email-address"
-          label="Correo (muestra)"
-          onChangeText={setEmail}
-          placeholder="tu@correo.com"
-          value={email}
-        />
-        <Field label="Equipo (muestra)" onChangeText={setTeam} placeholder="Nombre del equipo" value={team} />
-        <View style={styles.note}>
-          <Heading>Sin persistencia</Heading>
-          <Body muted>Los valores quedan en memoria mientras recorres la demo. No se conectan con Firebase.</Body>
+    <ScreenFrame status={status.mode} title="Registro">
+      <Label tone="lime">ACCESO ABIERTO · ENLACE O QR</Label>
+      <Body muted>
+        Los grupos se forman fuera de la app. Su encargado registra el grupo y los nombres de sus integrantes.
+      </Body>
+      <Card>
+        <Heading>Comparte el registro</Heading>
+        <Body muted>Escanea este código para abrir el formulario en otro dispositivo.</Body>
+        <View accessibilityLabel="Código QR de acceso al registro" style={styles.qrContainer}>
+          <QRCode value={registrationUrl} size={180} backgroundColor="#FFFFFF" color="#050307" />
         </View>
-        <AppButton label="Continuar al prototipo" onPress={() => router.replace('/(tabs)/agenda')} />
-      </View>
-    </SafeAreaView>
+        <Text selectable style={styles.url}>{registrationUrl}</Text>
+      </Card>
+      <Card>
+        <Heading>Registrar un grupo</Heading>
+        <GroupRegistrationForm />
+      </Card>
+      <AppButton label="Continuar a la agenda" onPress={() => router.replace('/(tabs)/agenda')} variant="secondary" />
+    </ScreenFrame>
   );
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    backgroundColor: theme.colors.background,
-  },
-  content: {
-    flex: 1,
-    justifyContent: 'center',
-    padding: theme.spacing.l,
-    gap: theme.spacing.m,
-  },
-  title: {
-    color: theme.colors.text,
-    fontFamily: theme.typography.display,
-    fontSize: 30,
-    lineHeight: 36,
-  },
-  note: {
+  qrContainer: {
+    alignSelf: 'center',
     padding: theme.spacing.m,
-    gap: theme.spacing.s,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
-    borderRadius: theme.radius.card,
-    backgroundColor: theme.colors.surface,
+    borderRadius: theme.radius.control,
+    backgroundColor: '#FFFFFF',
+  },
+  url: {
+    color: theme.colors.text,
+    fontSize: 13,
+    textAlign: 'center',
   },
 });

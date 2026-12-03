@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type PropsWithChildren } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState, type PropsWithChildren } from 'react';
 import { doc, onSnapshot } from 'firebase/firestore';
 import { demoContent } from '../lib/demo-content';
 import { firebaseConfigured, firestore } from '../lib/firebase';
@@ -10,7 +10,17 @@ export type ContentStatus =
   | { mode: 'connected'; content: EventContent; message: string }
   | { mode: 'error'; content: null; message: string };
 
-const EventContentContext = createContext<ContentStatus | null>(null);
+type EventContentContextValue = {
+  status: ContentStatus;
+  updateDemoContent: (update: DemoContentUpdate) => void;
+};
+
+export type DemoContentUpdate =
+  | { section: 'agenda'; rows: EventContent['agenda'] }
+  | { section: 'challenges'; rows: EventContent['challenges'] }
+  | { section: 'announcements'; rows: EventContent['announcements'] };
+
+const EventContentContext = createContext<EventContentContextValue | null>(null);
 
 export function EventContentProvider({ children }: PropsWithChildren) {
   const [status, setStatus] = useState<ContentStatus>(() => {
@@ -28,6 +38,22 @@ export function EventContentProvider({ children }: PropsWithChildren) {
       message: 'Cargando contenido del evento…',
     };
   });
+
+  const updateDemoContent = useCallback((update: DemoContentUpdate) => {
+    setStatus((current) => {
+      if (current.mode !== 'demo') return current;
+
+      const message = 'MODO DEMO · Cambios locales; no se publicaron en Firebase.';
+      switch (update.section) {
+        case 'agenda':
+          return { ...current, content: { ...current.content, agenda: update.rows }, message };
+        case 'challenges':
+          return { ...current, content: { ...current.content, challenges: update.rows }, message };
+        case 'announcements':
+          return { ...current, content: { ...current.content, announcements: update.rows }, message };
+      }
+    });
+  }, []);
 
   useEffect(() => {
     if (!firebaseConfigured || firestore === null) {
@@ -75,7 +101,11 @@ export function EventContentProvider({ children }: PropsWithChildren) {
     return unsubscribe;
   }, []);
 
-  return <EventContentContext.Provider value={status}>{children}</EventContentContext.Provider>;
+  return (
+    <EventContentContext.Provider value={{ status, updateDemoContent }}>
+      {children}
+    </EventContentContext.Provider>
+  );
 }
 
 export function useEventContent(): ContentStatus {
@@ -83,5 +113,13 @@ export function useEventContent(): ContentStatus {
   if (value === null) {
     throw new Error('useEventContent debe usarse dentro de EventContentProvider.');
   }
-  return value;
+  return value.status;
+}
+
+export function useUpdateDemoContent(): (update: DemoContentUpdate) => void {
+  const value = useContext(EventContentContext);
+  if (value === null) {
+    throw new Error('useUpdateDemoContent debe usarse dentro de EventContentProvider.');
+  }
+  return value.updateDemoContent;
 }
