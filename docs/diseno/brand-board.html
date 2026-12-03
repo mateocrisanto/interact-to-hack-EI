@@ -6,8 +6,6 @@
   <meta name="description" content="Propuesta de sistema de diseño para la app Interact2Hack 2027.">
   <title>Interact2Hack · Brand board de la app</title>
   <style>
-    @font-face{font-family:Groupe;src:url("marca/Groupe-Regular.otf") format("opentype");font-weight:400;font-display:swap}
-    @font-face{font-family:Groupe;src:url("marca/Groupe-Bold.otf") format("opentype");font-weight:700;font-display:swap}
     @font-face{font-family:NextSphere;src:url("marca/NextSphere-ExtraBold.otf") format("opentype");font-weight:800;font-display:swap}
     :root{
       --fondo:#050307;--superficie:#0B0612;--elevada:#100B18;--tinta:#FFFFFF;--suave:#A6A3AA;
@@ -15,7 +13,7 @@
       --exito:#5CF000;--error:#FF6B6B;--aviso:#FFD166;
       --xs:4px;--s:8px;--m:12px;--l:16px;--xl:24px;--xxl:32px;
       --r-control:8px;--r-card:14px;--r-pill:999px;
-      --body:Groupe,Arial,sans-serif;--display:NextSphere,Groupe,Arial,sans-serif;
+      --body:Arial,sans-serif;--display:NextSphere,Arial,sans-serif;
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
@@ -27,7 +25,7 @@
     .cover{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
     .cover img{width:min(360px,34vw);height:auto;object-fit:contain}
     h1,h2,h3,p{margin-top:0}
-    h1{font:800 clamp(36px,6vw,64px)/.98 var(--display);letter-spacing:.01em;margin-bottom:14px}
+    h1{font:800 clamp(36px,5vw,58px)/.98 var(--display);letter-spacing:.01em;margin-bottom:14px}
     h2{font:800 30px/1.12 var(--display);margin-bottom:8px}
     h3{font:700 19px/1.25 var(--body);margin-bottom:10px}
     .lede{max-width:60ch;color:var(--suave);margin-bottom:0}
@@ -109,7 +107,8 @@
     figure img{width:100%;height:auto;display:block;border-radius:var(--r-control);border:1px solid var(--borde)}
     figcaption{font-size:14px;color:var(--suave);margin-top:8px}
     footer{padding:28px 0;color:var(--suave);font-size:14px}
-    @media(max-width:650px){.cover{grid-template-columns:1fr}.cover img{width:220px}.wrap{padding:0 16px}.phone{height:560px}}
+    @media(max-width:1050px){.cover{grid-template-columns:minmax(0,1fr)}.cover img{width:min(280px,80vw)}}
+    @media(max-width:650px){.cover img{width:220px}.wrap{padding:0 16px}.phone{height:560px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
@@ -176,14 +175,14 @@
 
     <section id="tipografia">
       <p class="type-label">03 · Jerarquía</p><h2>Tipografía</h2>
-      <p class="intro">Se usan las fuentes locales incluidas en los recursos del equipo. Revisar la licencia antes de distribuir la app fuera del curso.</p>
+      <p class="intro">Se propone Next Sphere Extra Bold para titulares cortos y una sans serif de sistema para mantener la lectura del contenido. Revisar la licencia de Next Sphere antes de distribuir la app fuera del curso.</p>
       <div class="scroll panel">
         <table><thead><tr><th>Token</th><th>Fuente / tamaño</th><th>Uso</th><th>Muestra</th></tr></thead><tbody>
           <tr><td>Display</td><td>Next Sphere Extra Bold · 34/40</td><td>Portada y titulares</td><td class="type-display">Siguiente señal</td></tr>
-          <tr><td>Título</td><td>Groupe Bold · 28/34</td><td>Título de pantalla</td><td class="type-title">Agenda del evento</td></tr>
-          <tr><td>Cuerpo</td><td>Groupe Regular · 16/24</td><td>Lectura y campos</td><td class="type-body">Consulta la información disponible.</td></tr>
-          <tr><td>Etiqueta</td><td>Groupe Bold · 13/18</td><td>Estado y categoría</td><td class="type-label">CONTENIDO DE MUESTRA</td></tr>
-          <tr><td>Dato</td><td>Groupe Bold · 14/20</td><td>Hora y cifras</td><td class="type-body" style="font-weight:700;font-variant-numeric:tabular-nums">10:30 · 2027</td></tr>
+          <tr><td>Título</td><td>Sans serif de sistema, 700 · 28/34</td><td>Título de pantalla</td><td class="type-title">Agenda del evento</td></tr>
+          <tr><td>Cuerpo</td><td>Sans serif de sistema · 16/24</td><td>Lectura y campos</td><td class="type-body">Consulta la información disponible.</td></tr>
+          <tr><td>Etiqueta</td><td>Sans serif de sistema, 700 · 13/18</td><td>Estado y categoría</td><td class="type-label">CONTENIDO DE MUESTRA</td></tr>
+          <tr><td>Dato</td><td>Sans serif de sistema, 700 · 14/20</td><td>Hora y cifras</td><td class="type-body" style="font-weight:700;font-variant-numeric:tabular-nums">10:30 · 2027</td></tr>
         </tbody></table>
       </div>
     </section>
@@ -217,7 +216,7 @@
         <div class="panel"><h3>Tarjeta de reto</h3><span class="chip-label">CONTENIDO POR CONFIRMAR</span><p class="card-title">Reto de muestra</p><p class="subtle">Descripción y reglas pendientes del cliente.</p></div>
         <div class="panel announcement"><h3>Tarjeta de anuncio</h3><span class="chip-label">URGENTE · EJEMPLO</span><p class="card-title">Aviso de muestra</p><p class="subtle">Mensaje de ejemplo, no es un anuncio del evento.</p></div>
         <div class="panel"><h3>Tarjeta de auspiciante</h3><p class="card-title">Marca por confirmar</p><p class="subtle">Logo y nivel pendientes.</p></div>
-        <div class="panel"><h3>Tarjeta de mentor</h3><p class="card-title">Perfil por confirmar</p><p class="subtle">Especialidad y disponibilidad pendientes.</p></div>
+        <div class="panel"><h3>Tarjeta de mentor</h3><p class="card-title">Perfil por confirmar</p><p class="subtle">Especialidad y disponibilidad pendientes.</p><div class="button-row"><button class="primary">Solicitar cita presencial</button><button class="secondary">Abrir chat</button></div></div>
         <div class="state"><strong>Cargando</strong><p class="subtle">Cargando contenido del evento…</p></div>
         <div class="state"><strong>Vacío</strong><p class="subtle">Todavía no hay anuncios publicados.</p></div>
         <div class="state error"><strong>Error</strong><p class="subtle">No pudimos cargar el contenido. Revisa la conexión e inténtalo de nuevo.</p></div>

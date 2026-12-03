@@ -14,7 +14,7 @@ Sistema de diseño de la demo. Léelo antes de crear o modificar pantallas o com
 
 ## 2. Tokens
 
-Los valores coinciden con `demo-app/src/theme.ts` y el brand board. La tipografía procede de los archivos locales copiados a `docs/diseno/marca/` y `demo-app/assets/fonts/`.
+Los valores coinciden con `demo-app/src/theme.ts` y el brand board. Next Sphere Extra Bold se carga desde un archivo local; los demás textos usan la fuente de sistema.
 
 ### Color
 
@@ -51,11 +51,11 @@ No usar `moradoProfundo`, `borde` ni el color como único indicador de texto/est
 | Token | Fuente | Tamaño / interlineado | Uso |
 | --- | --- | --- | --- |
 | `texto.display` | Next Sphere Extra Bold | 34 / 40 | Portada y títulos breves |
-| `texto.titulo` | Groupe Bold | 28 / 34 | Título de pantalla |
-| `texto.subtitulo` | Groupe Bold | 18 / 24 | Título de tarjeta |
-| `texto.cuerpo` | Groupe Regular | 16 / 24 | Texto general y campos |
-| `texto.etiqueta` | Groupe Bold | 13 / 18 | Categoría, estado y navegación |
-| `texto.dato` | Groupe Bold | 14 / 20 | Hora, fecha y cifras |
+| `texto.titulo` | Sans serif de sistema, 700 | 28 / 34 | Título de pantalla |
+| `texto.subtitulo` | Sans serif de sistema, 700 | 18 / 24 | Título de tarjeta |
+| `texto.cuerpo` | Sans serif de sistema | 16 / 24 | Texto general y campos |
+| `texto.etiqueta` | Sans serif de sistema, 700 | 13 / 18 | Categoría, estado y navegación |
+| `texto.dato` | Sans serif de sistema, 700 | 14 / 20 | Hora, fecha y cifras |
 
 ## 3. Componentes
 
@@ -96,7 +96,8 @@ Todos los controles deben tener una etiqueta accesible, foco visible, área toca
 ### `TarjetaAliado`
 
 - Props: `name`, `kind: 'sponsor' | 'mentor'`, `detail?`, `logo?`.
-- El logo de un auspiciante se presenta sin alteración; mentoría solo muestra campos confirmados.
+- El logo de un auspiciante se presenta sin alteración. Las tarjetas de mentor incluyen acciones «Solicitar cita presencial» y «Abrir chat»; no inventes disponibilidad ni confirmes una solicitud antes de que el flujo lo haga.
+- Los botones tienen etiquetas explícitas, estado deshabilitado legible cuando corresponda y área táctil mínima de 44 × 44 pt.
 
 ### `EstadoPantalla`
 
@@ -113,13 +114,15 @@ Todos los controles deben tener una etiqueta accesible, foco visible, área toca
 | Sección | Componentes y contenido |
 | --- | --- |
 | Splash | Logo original, título del evento y CTA. No mostrar un dibujo sustituto de Nooby; integrar la mascota original cuando se entregue. |
-| Registro | CampoTexto para los campos que apruebe el cliente; en la demo solo permite entrar al recorrido con datos locales no persistidos. |
-| Agenda | Encabezado, EstadoConexion y TarjetaActividad. Contenido de muestra marcado; fecha y horarios oficiales pendientes. |
-| Retos | Encabezado, EstadoConexion y TarjetaReto; reglas y fechas no se inventan. |
+| Registro | Permitir acceso mediante enlace o QR y registrar grupos formados fuera de la app por su encargado o un administrador. No inventar campos; la demo actual solo permite entrar al recorrido con datos locales no persistidos. |
+| Agenda | Encabezado, EstadoConexion y TarjetaActividad. La vista de administrador dentro de la app permite cargar y editar la agenda; el contenido de muestra se marca y los horarios oficiales siguen pendientes. |
+| Retos | Encabezado, EstadoConexion y TarjetaReto. La vista de administrador dentro de la app permite cargar y editar retos; reglas y fechas no se inventan. |
 | Mapa | Encabezado, EstadoConexion y EstadoPantalla hasta recibir el plano y sus puntos. |
-| Auspiciantes y mentores | Encabezado y TarjetaAliado; mostrar vacío o muestra claramente etiquetada. |
-| Anuncios | Encabezado, EstadoConexion y TarjetaAnuncio; sin generación de push. |
-| Perfil | Encabezado, datos locales de la sesión de demo y acción para volver a la portada; no mostrar QR hasta su aprobación. |
+| Auspiciantes y mentores | Encabezado y TarjetaAliado; las tarjetas de mentor permiten solicitar una cita presencial o abrir un chat. No ofrecer contacto con auspiciantes como función confirmada. |
+| Anuncios | Encabezado, EstadoConexion y TarjetaAnuncio. La vista de administrador dentro de la app permite cargar y editar anuncios; no simular notificaciones push. |
+| Perfil | Mostrar el identificador del grupo y la información básica de sus integrantes cuando esos datos estén disponibles. No asignar identificadores personales ni convertir el QR de acceso al registro en una credencial individual. |
+
+La vista de administrador es una variante de acceso dentro de la app, no una sección pública adicional. La autenticación y los permisos por rol aún están pendientes.
 
 ## 5. Logo y Nooby
 
@@ -155,8 +158,11 @@ Todos los controles deben tener una etiqueta accesible, foco visible, área toca
 
 ## 9. Decisiones pendientes
 
-- Respuestas del cliente a P1–P5 y aprobación de las ocho secciones, roles, MVP y métricas.
+- Campos y validaciones del registro; autenticación y permisos de la vista de administrador.
+- Datos del grupo, formato de su identificador, quién puede verlos y cómo se actualizan.
+- Disponibilidad, confirmación y cancelación de citas; operación, privacidad y retención del chat.
+- Confirmar si habrá contacto con auspiciantes, prioridad del MVP y métricas de éxito.
 - Archivo original de Nooby y confirmación de los fondos/tamaños permitidos para la app.
 - Confirmar licencia y redistribución de las fuentes Groupe y Next Sphere.
 - Recibir contenidos oficiales (agenda, retos, mapa, aliados, mentores y anuncios).
-- Confirmar Firebase project ID, estructura de datos y reglas de lectura; no habilitar escritura de datos personales en la demo.
+- Confirmar Firebase project ID, estructura de datos y reglas de acceso antes de implementar escrituras o datos personales.

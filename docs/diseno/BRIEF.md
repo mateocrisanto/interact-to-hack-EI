@@ -4,7 +4,7 @@
 
 La propuesta oficial presenta Interact2Hack 2027 como un hackatón presencial de tres días, del 19 al 21 de febrero, en el Campus Cumbayá de la USFQ. El público descrito incluye estudiantes de colegio, universitarios y profesionales. El número de asistentes y las condiciones de conectividad de 2027 no están confirmados.
 
-La app tiene que funcionar como guía durante una experiencia intensa: la información del evento debe ser fácil de recorrer con el teléfono y la identidad debe seguir siendo reconocible. Las necesidades exactas de los asistentes se validarán cuando estén disponibles las respuestas del cliente.
+La app tiene que funcionar como guía durante una experiencia intensa: la información del evento debe ser fácil de recorrer con el teléfono y la identidad debe seguir siendo reconocible. Las respuestas P1–P5 confirman acceso al registro por enlace o QR, administración de agenda, retos y anuncios dentro de la app, registro de grupos preformados y solicitudes de ayuda a mentores por cita presencial o chat. Los campos, permisos y detalles operativos siguen por definirse.
 
 ## Personalidad
 
@@ -16,7 +16,7 @@ La app tiene que funcionar como guía durante una experiencia intensa: la inform
 
 ## Quién la usa y en qué condiciones
 
-El público publicado del evento son estudiantes de colegio, universitarios y profesionales. Se propone una interfaz móvil para consultarse durante el evento presencial; el uso nocturno, la conectividad disponible y las necesidades de accesibilidad específicas todavía deben confirmarse con la organización.
+El público publicado del evento son estudiantes de colegio, universitarios y profesionales. La app también contempla encargados de grupo, administradores y mentores: los grupos se forman fuera de la app, pero su encargado o un administrador los registra en ella. Se propone una interfaz móvil para consultarse durante el evento presencial; el uso nocturno, la conectividad disponible y las necesidades de accesibilidad específicas todavía deben confirmarse con la organización.
 
 ## Qué debe sentir quien la abre
 
@@ -41,6 +41,6 @@ Las tres imágenes provienen de `recursos/fotos/fotos i2h 2026/`; se usan como r
 
 ## Propuesta de interfaz
 
-Aplicar la paleta de marca sobre superficies oscuras, reservar el lima para selección/urgencia/éxito y mantener el contenido principal en blanco. La tipografía propuesta combina **Next Sphere Extra Bold** para títulos breves con **Groupe Regular/Bold** para lectura y controles; son archivos disponibles en los recursos. Se debe confirmar su licencia de redistribución antes de una publicación externa.
+Aplicar la paleta de marca sobre superficies oscuras, reservar el lima para selección/urgencia/éxito y mantener el contenido principal en blanco. La tipografía propuesta combina **Next Sphere Extra Bold** para títulos breves con una sans serif de sistema para lectura y controles; así el texto de uso frecuente conserva formas familiares y buena legibilidad. Los recursos también incluyen archivos Groupe, pero no se aplican al cuerpo de texto en esta propuesta. Se debe confirmar la licencia de redistribución de Next Sphere antes de una publicación externa.
 
-Las pantallas de ejemplo del brand board son propuestas del equipo para la demo. Agenda, horarios, mapa, mentores, retos y anuncios usan marcadores de contenido no oficial mientras el cliente no entregue datos.
+Las pantallas de ejemplo del brand board son propuestas del equipo para la demo. Agenda, horarios, mapa, perfiles de mentores, retos y anuncios usan marcadores de contenido no oficial mientras la organización no entregue datos. La tarjeta de mentor muestra las acciones confirmadas de solicitar cita presencial y abrir un chat; su operación y disponibilidad siguen pendientes de definición.
