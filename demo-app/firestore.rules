@@ -190,6 +190,54 @@ service cloud.firestore {
         data.status in ['pending', 'confirmed', 'declined'];
     }
 
+    function validMapPoint(data) {
+      return data.keys().hasOnly([
+          'name',
+          'shortName',
+          'kind',
+          'category',
+          'lat',
+          'lng',
+          'description',
+          'accentColor',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasAll([
+          'name',
+          'shortName',
+          'kind',
+          'category',
+          'lat',
+          'lng',
+          'description',
+          'accentColor',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.name is string &&
+        data.name.size() >= 2 &&
+        data.name.size() <= 80 &&
+        data.shortName is string &&
+        data.shortName.size() >= 2 &&
+        data.shortName.size() <= 30 &&
+        data.kind in ['venue', 'challenge'] &&
+        data.category in ['STAGE', 'XR_MEDIA', 'IOT_HW', 'GAME_DEV', 'CHALLENGE'] &&
+        data.lat is number &&
+        data.lat >= -90 &&
+        data.lat <= 90 &&
+        data.lng is number &&
+        data.lng >= -180 &&
+        data.lng <= 180 &&
+        data.description is string &&
+        data.description.size() >= 1 &&
+        data.description.size() <= 300 &&
+        data.accentColor is string &&
+        data.accentColor.matches('^#[0-9A-Fa-f]{6}$') &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
     match /events/i2h2027 {
       allow read: if true;
       allow create: if isAdmin() && validEvent(request.resource.data);
@@ -415,6 +463,19 @@ service cloud.firestore {
         validGroup(request.resource.data);
       allow update: if validGroupReview();
       allow delete: if false;
+    }
+
+    match /mapPoints/{pointId} {
+      allow read: if true;
+      allow create: if isAdmin() &&
+        validMapPoint(request.resource.data) &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.updatedAt == request.time;
+      allow update: if isAdmin() &&
+        validMapPoint(request.resource.data) &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        request.resource.data.updatedAt == request.time;
+      allow delete: if isAdmin();
     }
 
     match /{document=**} {

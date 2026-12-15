@@ -149,7 +149,9 @@ export function GroupReviewQueue() {
 
       {error ? <StateMessage error title="No se pudo completar la acción" message={error} /> : null}
       {message ? <StateMessage title="Actualización" message={message} /> : null}
-      {isLoading ? <StateMessage title="Cargando grupos" message="Consultando los registros en tiempo real." /> : null}
+      {isLoading ? (
+        <StateMessage loading title="Cargando grupos" message="Consultando los registros en tiempo real." />
+      ) : null}
       {!isLoading && !error && visibleGroups.length === 0 ? (
         <StateMessage
           title={activeFilter === 'pending' ? 'No hay grupos pendientes' : 'Sin registros'}
@@ -235,8 +237,8 @@ const styles = StyleSheet.create({
   },
   filterText: {
     color: theme.colors.muted,
+    fontFamily: theme.typography.body,
     fontSize: 13,
-    fontWeight: '700',
   },
   selectedFilterText: {
     color: theme.colors.lime,

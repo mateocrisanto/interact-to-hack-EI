@@ -134,7 +134,7 @@ export default function AdminScreen() {
     status.message.startsWith('No existe events/i2h2027');
 
   return (
-    <ScreenFrame status={status.mode} title="Administración">
+    <ScreenFrame title="Administración">
       <Body muted>
         Gestiona la información del evento y el registro de grupos desde un acceso reservado al equipo organizador.
       </Body>
@@ -180,7 +180,7 @@ export default function AdminScreen() {
       ) : null}
 
       {access === 'checking' ? (
-        <StateMessage title="Verificando acceso" message="Comprobando el rol de administración…" />
+        <StateMessage loading title="Verificando acceso" message="Comprobando el rol de administración…" />
       ) : null}
 
       {access === 'denied' ? (
@@ -211,7 +211,7 @@ export default function AdminScreen() {
       ) : null}
 
       {canEdit && status.mode === 'loading' ? (
-        <StateMessage title="Cargando contenido" message="Espera a que Firestore confirme el documento antes de editar." />
+        <StateMessage loading title="Cargando contenido" message="Espera a que Firestore confirme el documento antes de editar." />
       ) : null}
 
       {canEdit && (status.mode === 'connected' || status.mode === 'demo') ? (
@@ -233,6 +233,7 @@ export default function AdminScreen() {
             onSaveAgenda={saveAgenda}
             onSaveChallenges={saveChallenges}
             onSaveAnnouncements={saveAnnouncements}
+            persisted={firebaseConfigured && access === 'admin'}
           />
         </>
       ) : null}

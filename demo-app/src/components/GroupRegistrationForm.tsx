@@ -160,12 +160,12 @@ const styles = StyleSheet.create({
   },
   checkmark: {
     color: theme.colors.lime,
+    fontFamily: theme.typography.label,
     fontSize: 22,
-    fontWeight: '700',
   },
   groupId: {
     color: theme.colors.lime,
+    fontFamily: theme.typography.display,
     fontSize: 20,
-    fontWeight: '700',
   },
 });

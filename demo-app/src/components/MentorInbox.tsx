@@ -23,13 +23,12 @@ import {
   type MentorSlot,
 } from '../lib/mentorSupport';
 import { auth, firebaseConfigured, firestore } from '../lib/firebase';
-import type { ContentStatus } from '../providers/EventContentProvider';
 import { theme } from '../theme';
 
 type AccessState = 'signed-out' | 'checking' | 'mentor' | 'denied';
 type InboxTab = 'appointments' | 'chat' | 'availability';
 
-export function MentorInbox({ status }: { status: ContentStatus['mode'] }) {
+export function MentorInbox() {
   const [access, setAccess] = useState<AccessState>('signed-out');
   const [user, setUser] = useState<User | null>(null);
   const [mentorId, setMentorId] = useState('');
@@ -109,7 +108,7 @@ export function MentorInbox({ status }: { status: ContentStatus['mode'] }) {
 
   if (!firebaseConfigured || auth === null || firestore === null) {
     return (
-      <ScreenFrame status={status} title="Bandeja de mentor">
+      <ScreenFrame title="Bandeja de mentor">
         <StateMessage
           title="Firebase requerido"
           message="La bandeja de mentor necesita Firebase conectado para recibir solicitudes privadas."
@@ -119,9 +118,9 @@ export function MentorInbox({ status }: { status: ContentStatus['mode'] }) {
   }
 
   return (
-    <ScreenFrame status={status} title="Bandeja de mentor">
+    <ScreenFrame title="Bandeja de mentor">
       {access === 'checking' ? (
-        <StateMessage title="Verificando acceso" message="Comprobando la cuenta y el rol de mentor…" />
+        <StateMessage loading title="Verificando acceso" message="Comprobando la cuenta y el rol de mentor…" />
       ) : access === 'mentor' ? (
         <MentorWorkspace
           mentorId={mentorId}
@@ -374,8 +373,8 @@ const styles = StyleSheet.create({
   },
   tabText: {
     color: theme.colors.muted,
+    fontFamily: theme.typography.body,
     fontSize: 14,
-    fontWeight: '700',
   },
   selectedTabText: {
     color: theme.colors.lime,

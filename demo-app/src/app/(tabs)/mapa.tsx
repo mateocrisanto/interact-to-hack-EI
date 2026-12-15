@@ -1,174 +1,442 @@
-import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import Svg, { Path, Rect } from 'react-native-svg';
-import { Body, Card, Heading, Label, ScreenFrame } from '../../components/ui';
-import { campusMapLocations } from '../../lib/campusMap';
+import { useEffect, useMemo, useState } from 'react';
+import { Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { collection, getDocs, onSnapshot, type DocumentData, type QuerySnapshot } from 'firebase/firestore';
+import { AppButton, Body, Card, Heading, Label, ScreenFrame } from '../../components/ui';
+import { CampusMapView } from '../../components/CampusMapView';
+import {
+  campusMapCategories,
+  campusVenues,
+  campusVenueStatus,
+  type CampusMapItem,
+  type CampusMapPoint,
+  type CampusVenueCategory,
+} from '../../lib/campusMap';
+import { firestore } from '../../lib/firebase';
 import { theme } from '../../theme';
 
 export default function MapScreen() {
-  const [selectedId, setSelectedId] = useState<(typeof campusMapLocations)[number]['id']>(
-    campusMapLocations[0].id,
+  const [selectedCategory, setSelectedCategory] = useState<CampusVenueCategory>('ALL');
+  const [selectedVenueId, setSelectedVenueId] = useState(campusVenues[1].id);
+  const [customPoints, setCustomPoints] = useState<CampusMapPoint[]>([]);
+  const [mapPointError, setMapPointError] = useState('');
+  useEffect(() => {
+    if (firestore === null) return;
+    const applySnapshot = (snapshot: QuerySnapshot<DocumentData>) => {
+      setCustomPoints(
+        snapshot.docs.flatMap((point): CampusMapPoint[] => {
+          const data = point.data();
+          if (
+            (data.kind !== 'venue' && data.kind !== 'challenge') ||
+            !campusMapCategories.some((category) => category.id === data.category) ||
+            data.category === 'ALL' ||
+            typeof data.name !== 'string' ||
+            typeof data.shortName !== 'string' ||
+            typeof data.lat !== 'number' ||
+            typeof data.lng !== 'number' ||
+            typeof data.description !== 'string' ||
+            typeof data.accentColor !== 'string'
+          ) {
+            return [];
+          }
+          return [{
+            id: point.id,
+            source: 'custom',
+            kind: data.kind,
+            name: data.name,
+            shortName: data.shortName,
+            category: data.category,
+            position: { lat: data.lat, lng: data.lng },
+            description: data.description,
+            accentColor: data.accentColor,
+          }];
+        }),
+      );
+      setMapPointError('');
+    };
+    const pointsCollection = collection(firestore, 'mapPoints');
+    void getDocs(pointsCollection)
+      .then(applySnapshot)
+      .catch(() => setMapPointError('No se pudieron cargar los puntos personalizados.'));
+    return onSnapshot(
+      pointsCollection,
+      applySnapshot,
+      () => {
+        setCustomPoints([]);
+        setMapPointError('No se pudieron cargar los puntos personalizados.');
+      },
+    );
+  }, []);
+  const mapItems = useMemo<CampusMapItem[]>(
+    () => [...campusVenues, ...customPoints],
+    [customPoints],
   );
-  const selectedLocation = campusMapLocations.find((location) => location.id === selectedId);
+  const filteredVenues = useMemo(
+    () =>
+      selectedCategory === 'ALL'
+        ? mapItems
+        : mapItems.filter((venue) => venue.category === selectedCategory),
+    [mapItems, selectedCategory],
+  );
+  const selectedVenue =
+    mapItems.find((venue) => venue.id === selectedVenueId) ?? filteredVenues[0];
+
+  function selectCategory(category: CampusVenueCategory) {
+    setSelectedCategory(category);
+    const nextVenue =
+      category === 'ALL'
+        ? mapItems[0]
+        : mapItems.find((venue) => venue.category === category);
+    if (nextVenue) setSelectedVenueId(nextVenue.id);
+  }
+
+  function openDirections(venue: CampusMapItem) {
+    const url = `https://www.google.com/maps/dir/?api=1&destination=${venue.position.lat},${venue.position.lng}`;
+    void Linking.openURL(url);
+  }
 
   return (
-    <ScreenFrame status="local" title="Mapa">
-      <Label tone="lime">USFQ · CAMPUS CUMBAYÁ</Label>
-      <Body muted>
-        Diagrama interactivo, no a escala. Las posiciones son ilustrativas y no indican rutas de navegación; confirma las ubicaciones con la USFQ.
-      </Body>
-      <View accessibilityLabel="Mapa esquemático con cinco puntos seleccionables" style={styles.map}>
-        <Svg
-          aria-hidden
-          height="100%"
-          preserveAspectRatio="none"
-          style={StyleSheet.absoluteFill}
-          viewBox="0 0 360 300"
-          width="100%"
-        >
-          <Rect fill="#10191B" height="300" width="360" />
-          <Path
-            d="M-20 244 C42 227 81 206 121 175 S216 145 380 155"
-            fill="none"
-            stroke="#2B3938"
-            strokeLinecap="round"
-            strokeWidth="29"
-          />
-          <Path
-            d="M66 -18 C94 48 122 90 177 131 S252 211 287 318"
-            fill="none"
-            stroke="#34413D"
-            strokeLinecap="round"
-            strokeWidth="13"
-          />
-          <Path
-            d="M-10 87 C68 103 140 95 205 72 S310 47 370 65"
-            fill="none"
-            stroke="#263431"
-            strokeDasharray="7 8"
-            strokeLinecap="round"
-            strokeWidth="3"
-          />
-          <Path
-            d="M36 277 C87 249 119 207 167 168 S253 109 335 28"
-            fill="none"
-            stroke="#43534A"
-            strokeDasharray="5 9"
-            strokeLinecap="round"
-            strokeWidth="2"
-          />
-          <Rect fill="#20362B" height="54" rx="18" transform="rotate(-13 180 72)" width="134" x="113" y="46" />
-          <Rect fill="#1B3028" height="64" rx="21" transform="rotate(10 75 172)" width="91" x="30" y="140" />
-          <Rect fill="#1C3028" height="54" rx="18" transform="rotate(-10 285 185)" width="105" x="233" y="158" />
-          <Rect fill="#20362B" height="42" rx="15" transform="rotate(12 180 244)" width="116" x="121" y="223" />
-          <Rect fill="#27352E" height="39" rx="14" transform="rotate(-7 289 100)" width="102" x="238" y="81" />
-        </Svg>
-        {campusMapLocations.map((location, index) => (
-          <Pressable
-            accessibilityLabel={`${location.name}, punto ${index + 1}`}
-            accessibilityHint="Selecciona para ver el nombre del lugar"
-            accessibilityRole="button"
-            accessibilityState={{ selected: selectedId === location.id }}
-            key={location.id}
-            onPress={() => setSelectedId(location.id)}
-            style={[
-              styles.marker,
-              {
-                left: `${location.x}%`,
-                top: `${location.y}%`,
-              },
-              selectedId === location.id && styles.selectedMarker,
-            ]}
-          >
-            <Text style={styles.markerNumber}>{index + 1}</Text>
-          </Pressable>
-        ))}
+    <ScreenFrame title="Mapa">
+      <View style={styles.intro}>
+        <View style={styles.introCopy}>
+          <Label tone="lime">USFQ · CAMPUS CUMBAYÁ</Label>
+          <Heading>Mapa interactivo del evento</Heading>
+          <Body muted>
+            Selecciona una sede para ubicarla en Google Maps y consultar sus actividades.
+          </Body>
+        </View>
+        <Image
+          accessibilityElementsHidden
+          importantForAccessibility="no"
+          resizeMode="contain"
+          source={require('../../../assets/brand/cursor-original.png')}
+          style={styles.cursor}
+        />
       </View>
-      {selectedLocation ? (
+
+      <View accessibilityRole="tablist" style={styles.categories}>
+        {campusMapCategories.map((category) => {
+          const selected = selectedCategory === category.id;
+          const count =
+            category.id === 'ALL'
+              ? mapItems.length
+              : mapItems.filter((venue) => venue.category === category.id).length;
+          return (
+            <Pressable
+              accessibilityRole="tab"
+              accessibilityState={{ selected }}
+              key={category.id}
+              onPress={() => selectCategory(category.id)}
+              style={[
+                styles.category,
+                selected && { borderColor: category.color, backgroundColor: theme.colors.surface },
+              ]}
+            >
+              <View style={[styles.categoryDot, { backgroundColor: category.color }]} />
+              <Text style={[styles.categoryText, selected && { color: category.color }]}>
+                {category.label} · {count}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
+
+      {mapPointError ? <Body muted>{mapPointError}</Body> : null}
+
+      <View style={styles.mapFrame}>
+        {selectedVenue ? (
+          <CampusMapView
+            items={mapItems}
+            selectedId={selectedVenue.id}
+            onSelect={setSelectedVenueId}
+          />
+        ) : null}
+        {selectedVenue ? (
+          <View style={styles.mapBadge}>
+            <View
+              style={[
+                styles.statusDot,
+                {
+                  backgroundColor:
+                    selectedVenue.source === 'static'
+                      ? campusVenueStatus[selectedVenue.status].color
+                      : selectedVenue.accentColor,
+                },
+              ]}
+            />
+            <Text style={styles.mapBadgeText}>
+              {selectedVenue.source === 'static'
+                ? campusVenueStatus[selectedVenue.status].label
+                : 'Punto de reto'}
+            </Text>
+          </View>
+        ) : null}
+      </View>
+
+      <View style={styles.venueList}>
+        {filteredVenues.map((venue) => {
+          const selected = venue.id === selectedVenue?.id;
+          return (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityState={{ selected }}
+              key={venue.id}
+              onPress={() => setSelectedVenueId(venue.id)}
+              style={[
+                styles.venueButton,
+                selected && { borderColor: venue.accentColor },
+              ]}
+            >
+              <View style={[styles.venueDot, { backgroundColor: venue.accentColor }]} />
+              <View style={styles.venueButtonCopy}>
+                <Text style={styles.venueName}>{venue.shortName}</Text>
+                <Text style={styles.venueTrack}>
+                  {venue.source === 'static' ? venue.trackTitle : venue.description}
+                </Text>
+              </View>
+              <Text
+                style={[
+                  styles.venueStatus,
+                  {
+                    color:
+                      venue.source === 'static'
+                        ? campusVenueStatus[venue.status].color
+                        : venue.accentColor,
+                  },
+                ]}
+              >
+                {venue.source === 'static' ? campusVenueStatus[venue.status].label : 'Reto'}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
+
+      {selectedVenue ? (
         <Card accent>
-          <Heading>{selectedLocation.name}</Heading>
-          <Body muted>Ubicación orientativa; posición exacta pendiente de validación.</Body>
+          <View style={styles.venueHeader}>
+            <View style={styles.venueHeading}>
+              <Heading>{selectedVenue.name}</Heading>
+              <Text style={[styles.track, { color: selectedVenue.accentColor }]}>
+                {selectedVenue.source === 'static'
+                  ? selectedVenue.trackTitle
+                  : selectedVenue.kind === 'challenge'
+                    ? 'Punto de reto'
+                    : 'Sede personalizada'}
+              </Text>
+            </View>
+            <Label tone="lime">
+              {selectedVenue.source === 'static'
+                ? campusVenueStatus[selectedVenue.status].label
+                : 'Punto de reto'}
+            </Label>
+          </View>
+          <Body>{selectedVenue.description}</Body>
+          {selectedVenue.source === 'static' ? (
+            <>
+              <View style={styles.details}>
+                <View style={styles.detail}>
+                  <Text style={styles.detailLabel}>Horario</Text>
+                  <Text style={styles.detailValue}>{selectedVenue.schedule}</Text>
+                </View>
+                <View style={styles.detail}>
+                  <Text style={styles.detailLabel}>Ubicación</Text>
+                  <Text style={styles.detailValue}>{selectedVenue.floor}</Text>
+                </View>
+                <View style={styles.detail}>
+                  <Text style={styles.detailLabel}>Ocupación</Text>
+                  <Text style={styles.detailValue}>
+                    {selectedVenue.occupancy}% · {selectedVenue.capacity}
+                  </Text>
+                </View>
+              </View>
+              <View style={styles.highlights}>
+                {selectedVenue.highlights.map((highlight) => (
+                  <Text key={highlight} style={styles.highlight}>
+                    {highlight}
+                  </Text>
+                ))}
+              </View>
+            </>
+          ) : (
+            <Body muted>
+              Punto personalizado agregado por la organización. Usa el botón para abrir su ubicación exacta.
+            </Body>
+          )}
+          <AppButton
+            label="Cómo llegar con Google Maps"
+            onPress={() => openDirections(selectedVenue)}
+          />
         </Card>
       ) : null}
-      <View style={styles.locationList}>
-        <Heading>Puntos del mapa</Heading>
-        {campusMapLocations.map((location, index) => (
-          <Pressable
-            accessibilityHint="Selecciona para mostrar este punto en el mapa"
-            accessibilityRole="button"
-            accessibilityState={{ selected: selectedId === location.id }}
-            key={location.id}
-            onPress={() => setSelectedId(location.id)}
-            style={[styles.locationRow, selectedId === location.id && styles.selectedRow]}
-          >
-            <View style={styles.listNumber}>
-              <Text style={styles.markerNumber}>{index + 1}</Text>
-            </View>
-            <Text style={styles.locationName}>{location.name}</Text>
-          </Pressable>
-        ))}
-      </View>
     </ScreenFrame>
   );
 }
 
 const styles = StyleSheet.create({
-  map: {
-    height: 320,
+  intro: {
+    position: 'relative',
+    overflow: 'hidden',
+  },
+  introCopy: {
+    gap: theme.spacing.s,
+  },
+  cursor: {
+    position: 'absolute',
+    top: -24,
+    right: -24,
+    width: 132,
+    height: 132,
+    opacity: 0.08,
+    transform: [{ rotate: '-12deg' }],
+  },
+  categories: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: theme.spacing.s,
+  },
+  category: {
+    minHeight: theme.touchTarget,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.spacing.s,
+    paddingHorizontal: theme.spacing.m,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+    borderRadius: theme.radius.pill,
+  },
+  categoryDot: {
+    width: 10,
+    height: 10,
+    borderRadius: theme.radius.pill,
+  },
+  categoryText: {
+    color: theme.colors.muted,
+    fontFamily: theme.typography.body,
+    fontSize: 12,
+  },
+  mapFrame: {
+    height: 360,
     position: 'relative',
     overflow: 'hidden',
     borderWidth: 1,
     borderColor: theme.colors.border,
     borderRadius: theme.radius.card,
-    backgroundColor: '#10191B',
-  },
-  marker: {
-    position: 'absolute',
-    width: theme.touchTarget,
-    height: theme.touchTarget,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 2,
-    borderColor: theme.colors.purple,
-    borderRadius: theme.radius.pill,
-    backgroundColor: theme.colors.background,
-    transform: [{ translateX: -22 }, { translateY: -22 }],
-  },
-  selectedMarker: {
-    borderColor: theme.colors.lime,
     backgroundColor: theme.colors.surface,
   },
-  markerNumber: {
-    color: theme.colors.lime,
-    fontSize: 15,
-    fontWeight: '700',
+  mapBadge: {
+    position: 'absolute',
+    top: theme.spacing.m,
+    left: theme.spacing.m,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.spacing.s,
+    paddingHorizontal: theme.spacing.m,
+    paddingVertical: theme.spacing.s,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+    borderRadius: theme.radius.pill,
+    backgroundColor: 'rgba(5, 3, 7, 0.88)',
   },
-  locationList: {
+  statusDot: {
+    width: 10,
+    height: 10,
+    borderRadius: theme.radius.pill,
+  },
+  mapBadgeText: {
+    color: theme.colors.text,
+    fontFamily: theme.typography.label,
+    fontSize: 12,
+  },
+  venueList: {
     gap: theme.spacing.s,
   },
-  locationRow: {
+  venueButton: {
     minHeight: theme.touchTarget,
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.spacing.m,
-    paddingHorizontal: theme.spacing.m,
+    padding: theme.spacing.m,
     borderWidth: 1,
     borderColor: theme.colors.border,
     borderRadius: theme.radius.control,
     backgroundColor: theme.colors.surface,
   },
-  selectedRow: {
-    borderColor: theme.colors.lime,
+  venueDot: {
+    width: 12,
+    height: 12,
+    borderRadius: theme.radius.pill,
   },
-  listNumber: {
-    width: theme.touchTarget,
-    height: theme.touchTarget,
-    alignItems: 'center',
-    justifyContent: 'center',
+  venueButtonCopy: {
+    flex: 1,
+    gap: 2,
   },
-  locationName: {
+  venueName: {
     color: theme.colors.text,
-    fontSize: 16,
-    fontWeight: '700',
+    fontFamily: theme.typography.body,
+    fontSize: 14,
+  },
+  venueTrack: {
+    color: theme.colors.muted,
+    fontFamily: theme.typography.body,
+    fontSize: 12,
+  },
+  venueStatus: {
+    fontFamily: theme.typography.label,
+    fontSize: 11,
+  },
+  venueHeader: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
+    gap: theme.spacing.m,
+  },
+  venueHeading: {
+    flex: 1,
+    gap: theme.spacing.xs,
+  },
+  track: {
+    fontFamily: theme.typography.label,
+    fontSize: 13,
+  },
+  details: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: theme.spacing.s,
+  },
+  detail: {
+    flexGrow: 1,
+    flexBasis: '46%',
+    minWidth: 140,
+    gap: theme.spacing.xs,
+    padding: theme.spacing.m,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+    borderRadius: theme.radius.control,
+    backgroundColor: theme.colors.elevated,
+  },
+  detailLabel: {
+    color: theme.colors.muted,
+    fontFamily: theme.typography.label,
+    fontSize: 11,
+  },
+  detailValue: {
+    color: theme.colors.text,
+    fontFamily: theme.typography.body,
+    fontSize: 13,
+  },
+  highlights: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: theme.spacing.s,
+  },
+  highlight: {
+    color: theme.colors.lime,
+    fontFamily: theme.typography.label,
+    fontSize: 11,
+    paddingHorizontal: theme.spacing.m,
+    paddingVertical: theme.spacing.s,
+    borderWidth: 1,
+    borderColor: theme.colors.deepPurple,
+    borderRadius: theme.radius.pill,
   },
 });

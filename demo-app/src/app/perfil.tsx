@@ -16,13 +16,11 @@ import {
   type GroupProfileData,
 } from '../lib/groupProfile';
 import { auth, firebaseConfigured } from '../lib/firebase';
-import { useEventContent } from '../providers/EventContentProvider';
 import { theme } from '../theme';
 
 type AuthMode = 'signIn' | 'createAccount';
 
 export default function ProfileScreen() {
-  const status = useEventContent();
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(!firebaseConfigured || auth === null);
   const [authMode, setAuthMode] = useState<AuthMode>('signIn');
@@ -146,7 +144,7 @@ export default function ProfileScreen() {
   const isLoggedIn = user !== null;
 
   return (
-    <ScreenFrame showProfile={false} status={status.mode} title="Perfil">
+    <ScreenFrame showProfile={false} title="Perfil">
       <Label tone="lime">ACCESO DE PARTICIPANTES</Label>
       {!firebaseConfigured ? (
         <StateMessage
@@ -154,7 +152,7 @@ export default function ProfileScreen() {
           message="Conecta Firebase para crear una cuenta o iniciar sesión."
         />
       ) : !authReady ? (
-        <StateMessage title="Comprobando cuenta" message="Cargando tu perfil y el estado del grupo." />
+        <StateMessage loading title="Comprobando cuenta" message="Cargando tu perfil y el estado del grupo." />
       ) : !isLoggedIn ? (
         <Card>
           <Heading>{authMode === 'signIn' ? 'Iniciar sesión' : 'Crear cuenta de participante'}</Heading>
@@ -226,6 +224,7 @@ export default function ProfileScreen() {
         <>
           <StateMessage
             error={Boolean(error)}
+            loading={!error}
             title={error ? 'No se pudo cargar el grupo' : 'Cargando perfil'}
             message={error || 'Consultando el estado del grupo en tiempo real.'}
           />

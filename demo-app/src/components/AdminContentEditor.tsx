@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { AppButton, Body, Card, Field, Heading, Label, StateMessage } from './ui';
 import { GroupReviewQueue } from './GroupReviewQueue';
+import { AdminMapEditor } from './AdminMapEditor';
 import type { Activity, ActivityState, Announcement, Challenge, EventContent } from '../lib/content';
 import { theme } from '../theme';
 
@@ -10,15 +11,17 @@ type Props = {
   onSaveAgenda: (rows: Activity[]) => Promise<void>;
   onSaveChallenges: (rows: Challenge[]) => Promise<void>;
   onSaveAnnouncements: (rows: Announcement[]) => Promise<void>;
+  persisted: boolean;
 };
 
-type EditorTab = 'agenda' | 'challenges' | 'announcements' | 'groups';
+type EditorTab = 'agenda' | 'challenges' | 'announcements' | 'groups' | 'map';
 
 const tabs: { id: EditorTab; label: string }[] = [
   { id: 'agenda', label: 'Agenda' },
   { id: 'challenges', label: 'Retos' },
   { id: 'announcements', label: 'Anuncios' },
   { id: 'groups', label: 'Grupos' },
+  { id: 'map', label: 'Mapa' },
 ];
 
 export function AdminContentEditor(props: Props) {
@@ -55,7 +58,7 @@ export function AdminContentEditor(props: Props) {
         {tabs.map((tab) => (
           <Pressable
             accessibilityLabel={
-              tab.id === 'groups'
+              tab.id === 'groups' || tab.id === 'map'
                 ? tab.label
                 : `${tab.label}, ${counts[tab.id]} ${counts[tab.id] === 1 ? 'elemento' : 'elementos'}`
             }
@@ -66,7 +69,7 @@ export function AdminContentEditor(props: Props) {
             style={[styles.tab, activeTab === tab.id && styles.selectedTab]}
           >
             <Text style={[styles.tabLabel, activeTab === tab.id && styles.selectedTabLabel]}>{tab.label}</Text>
-            {tab.id !== 'groups' ? (
+            {tab.id !== 'groups' && tab.id !== 'map' ? (
               <View style={[styles.tabCount, activeTab === tab.id && styles.selectedTabCount]}>
                 <Text style={[styles.tabCountText, activeTab === tab.id && styles.selectedTabCountText]}>
                   {counts[tab.id]}
@@ -82,8 +85,10 @@ export function AdminContentEditor(props: Props) {
         <ChallengeEditor items={props.content.challenges} onSave={props.onSaveChallenges} />
       ) : activeTab === 'announcements' ? (
         <AnnouncementEditor items={props.content.announcements} onSave={props.onSaveAnnouncements} />
-      ) : (
+      ) : activeTab === 'groups' ? (
         <GroupReviewQueue />
+      ) : (
+        <AdminMapEditor persisted={props.persisted} />
       )}
     </View>
   );
@@ -420,13 +425,13 @@ const styles = StyleSheet.create({
   },
   summaryValue: {
     color: theme.colors.lime,
+    fontFamily: theme.typography.display,
     fontSize: 24,
-    fontWeight: '700',
   },
   summaryLabel: {
     color: theme.colors.muted,
+    fontFamily: theme.typography.label,
     fontSize: 12,
-    fontWeight: '700',
   },
   tabs: {
     flexDirection: 'row',
@@ -451,8 +456,8 @@ const styles = StyleSheet.create({
   },
   tabLabel: {
     color: theme.colors.muted,
+    fontFamily: theme.typography.body,
     fontSize: 13,
-    fontWeight: '700',
   },
   selectedTabLabel: {
     color: theme.colors.lime,
@@ -471,8 +476,8 @@ const styles = StyleSheet.create({
   },
   tabCountText: {
     color: theme.colors.muted,
+    fontFamily: theme.typography.label,
     fontSize: 12,
-    fontWeight: '700',
   },
   selectedTabCountText: {
     color: theme.colors.text,
@@ -492,11 +497,11 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     textAlignVertical: 'center',
     color: theme.colors.lime,
+    fontFamily: theme.typography.label,
     borderWidth: 1,
     borderColor: theme.colors.muted,
     borderRadius: theme.radius.control,
     fontSize: 22,
-    fontWeight: '700',
   },
   checkboxChecked: {
     borderColor: theme.colors.lime,
@@ -520,7 +525,7 @@ const styles = StyleSheet.create({
   },
   stateOptionText: {
     color: theme.colors.text,
+    fontFamily: theme.typography.body,
     fontSize: 13,
-    fontWeight: '700',
   },
 });

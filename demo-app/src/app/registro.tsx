@@ -5,10 +5,8 @@ import { AppButton, Body, Card, Heading, Label, ScreenFrame, StateMessage } from
 import { GroupRegistrationForm } from '../components/GroupRegistrationForm';
 import { auth, firebaseConfigured } from '../lib/firebase';
 import { getLinkedGroupId } from '../lib/groupProfile';
-import { useEventContent } from '../providers/EventContentProvider';
 
 export default function RegistrationScreen() {
-  const status = useEventContent();
   const [user, setUser] = useState<User | null>(null);
   const [linkedGroupId, setLinkedGroupId] = useState<string | null>(null);
   const [isCheckingAccount, setIsCheckingAccount] = useState(firebaseConfigured && auth !== null);
@@ -39,7 +37,7 @@ export default function RegistrationScreen() {
   }, []);
 
   return (
-    <ScreenFrame status={status.mode} title="Registro">
+    <ScreenFrame title="Registro">
       <Label tone="lime">REGISTRO DE GRUPOS</Label>
       <Body muted>Solo la persona encargada registra al grupo. El equipo organizador revisará la solicitud.</Body>
       {accountError ? <StateMessage error title="No se pudo consultar la cuenta" message={accountError} /> : null}
@@ -50,7 +48,7 @@ export default function RegistrationScreen() {
           <GroupRegistrationForm />
         </Card>
       ) : isCheckingAccount ? (
-        <StateMessage title="Comprobando cuenta" message="Verificando si ya tienes un grupo vinculado." />
+        <StateMessage loading title="Comprobando cuenta" message="Verificando si ya tienes un grupo vinculado." />
       ) : user === null ? (
         <Card>
           <Heading>Accede como participante</Heading>
