@@ -59,7 +59,11 @@ El identificador grupal actúa como credencial para vincular integrantes al perf
 
 No se deben usar nombres reales hasta que la organización confirme finalidad, acceso, retención y eliminación de los datos. El formulario solicita confirmación de autorización para registrar los nombres. Las reglas limitan cada registro a 1–8 integrantes y no permiten lectura pública ni consultas de listado.
 
-El mapa incluye únicamente la entrada principal, el Hall principal, el Teatro Casa Blanca, el Salón Azul y el Edificio Hayek. Es un esquema interactivo no a escala: las posiciones son ilustrativas y requieren validación con un plano oficial antes de usarlo para navegación.
+El mapa usa Google Maps con tema oscuro y presenta cinco sedes del evento: Teatro Casa Blanca, NESTLab Hayek, Edificio Maxwell, Teatro Calderón y Hall principal Edificio Espejo. Los puntos personalizados de retos aparecen en el mismo mapa. Permite filtrar por categoría, consultar horarios y ocupación, y abrir rutas externas. Administración puede agregar, editar y eliminar puntos personalizados desde la pestaña Mapa; el usuario público solo puede leerlos.
+
+La colección `mapPoints/{pointId}` guarda nombre, etiqueta corta, tipo (`venue` o `challenge`), categoría, coordenadas, descripción, color y fechas. Solo cuentas con rol administrador pueden escribirla. El archivo de ejemplo `reto-ejemplo-i2h-2027` demuestra la coexistencia de sedes y retos; sustituye o elimina ese dato cuando la organización confirme los puntos oficiales.
+
+La bandeja Grupos muestra las solicitudes en tiempo real. El repositorio incluye `grupo-ejemplo-i2h-2027` en estado `pending` para validar la revisión; no debe usarse como registro real. El registro de participantes crea grupos nuevos en `pending` y vincula automáticamente el UID propietario.
 
 ## Estado de producto
 

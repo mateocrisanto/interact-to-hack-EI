@@ -2,7 +2,7 @@
 
 Sistema de diseño de la demo. Léelo antes de crear o modificar pantallas o componentes. La fuente para personas es [`docs/diseno/brand-board.html`](docs/diseno/brand-board.html); los tokens de la demo viven en `demo-app/src/theme.ts`.
 
-> **Estado:** propuesta del equipo, no aprobada por el cliente. No se encontró el archivo original de Nooby. No conviertas contenido provisional en información oficial.
+> **Estado:** propuesta del equipo, no aprobada por el cliente. Nooby se exportó desde el PSD original y se anima sin modificar su arte. No conviertas contenido provisional en información oficial.
 
 ## 1. Principios
 
@@ -10,7 +10,7 @@ Sistema de diseño de la demo. Léelo antes de crear o modificar pantallas o com
 2. **Una señal a la vez.** El lima se reserva para una acción principal, selección, éxito o urgencia; no colorea bloques de texto largos.
 3. **Se entiende sin depender del color.** Etiqueta los estados con palabras y símbolos legibles.
 4. **La demo no se hace pasar por fuente oficial.** Marca el contenido de muestra y presenta errores si Firestore no tiene el documento esperado.
-5. **No inventes la identidad.** Usa los archivos originales del logo; integra Nooby solo cuando se reciba el asset original.
+ 5. **No inventes la identidad.** Usa los archivos originales del logo y Nooby; no redibujes ni recolores la mascota.
 
 ## 2. Tokens
 
@@ -119,11 +119,11 @@ Todos los controles deben tener una etiqueta accesible, foco visible, área toca
 
 | Sección | Componentes y contenido |
 | --- | --- |
-| Splash | Logo original, título del evento y CTA. No mostrar un dibujo sustituto de Nooby; integrar la mascota original cuando se entregue. |
+| Splash | Logo original, título del evento, CTA y Nooby animado en idle. La animación solo mueve y gira el asset original; no cambia su diseño. |
 | Registro | Pedir acceso con una cuenta participante Email/Password y permitir que la persona encargada registre un grupo preformado. Mostrar su ID y estado «Pendiente de verificación»; no presentar el registro como aprobado. No mostrar ni generar un QR de registro. |
 | Agenda | Encabezado, EstadoConexion y TarjetaActividad. La vista de administrador dentro de la app permite cargar y editar la agenda; el contenido de muestra se marca y los horarios oficiales siguen pendientes. |
 | Retos | Encabezado, EstadoConexion y TarjetaReto. La vista de administrador dentro de la app permite cargar y editar retos; reglas y fechas no se inventan. |
-| Mapa | Mapa esquemático interactivo con cinco puntos seleccionables: entrada principal, Hall principal, Teatro Casa Blanca, Salón Azul y Edificio Hayek. Las posiciones son ilustrativas, no a escala ni verificadas; no presentarlas como rutas de navegación. |
+| Mapa | Mapa interactivo de Google Maps con tema oscuro, cinco sedes de Interact2Hack 2027 y puntos personalizados de retos visibles al mismo tiempo. Permite filtrar por categoría, consultar detalles y abrir rutas externas. Administración agrega, edita y elimina puntos; el usuario público solo consulta. |
 | Auspiciantes y mentores | Encabezado y TarjetaAliado. El panel del mentor permite ingresar el ID grupal, elegir un horario publicado o abrir un chat en tiempo real. La bandeja autenticada del mentor publica horarios, confirma/rechaza citas y responde chats. No ofrecer contacto con auspiciantes como función confirmada. |
 | Anuncios | Encabezado, EstadoConexion y TarjetaAnuncio. La vista de administrador dentro de la app permite cargar y editar anuncios; no simular notificaciones push. |
 | Perfil | Permitir crear cuenta e iniciar sesión, vincular una cuenta al grupo con su ID y mostrar el estado de revisión. Mostrar nombres solo si está pendiente o verificado; al rechazar, mostrar el resultado sin recuperar datos personales. El ID es una credencial compartida; no asignar IDs individuales ni generar QR. |
@@ -135,7 +135,8 @@ La vista de administrador y la bandeja de mentores son accesos dentro de la app,
 - Utiliza `docs/diseno/marca/logo-i2h-v2.png` o `logo.png` tal como fueron entregados. No recolorear, deformar, recortar ni redibujar.
 - Mantén el área de protección de la guía de marca (X = altura del «2») y un ancho mínimo de pantalla de 96 px.
 - Fondos recomendados: `#050307` y `#0B0612`; usa morado profundo solo en elementos puntuales. Sobre foto debe haber tratamiento oscuro y contraste suficiente.
-- Nooby debe usarse como asset original, sin alterar. El archivo no está en los recursos disponibles; hasta recibirlo, deja indicado el pendiente en lugar de fabricar una mascota.
+- Nooby debe usarse como asset original, sin alterar. La app usa la capa exportada desde `ARTE MADRE.psd` y aplica movimiento/rotación mediante código. No redibujes ni recolores el asset.
+- El cursor de `ARTE MADRE.psd` se usa solo como decoración de baja opacidad. Los logos institucionales aparecen en encabezados y pie; la señalética de IA y videojuegos acompaña los retos; dos imágenes de premios aparecen en la portada. No incorpores el resto del material gráfico sin aprobación.
 
 ## 6. Voz y textos
 
@@ -170,9 +171,10 @@ La vista de administrador y la bandeja de mentores son accesos dentro de la app,
 - Confirmar el identificador de grupo como credencial de acceso a citas y conversaciones; compartirlo solo con integrantes.
 - Confirmar qué personal responderá y con qué tiempos de atención; D4 usa cuentas individuales de mentor para la demo.
 - Confirmar si habrá contacto con auspiciantes, prioridad del MVP y métricas de éxito.
-- Archivo original de Nooby y confirmación de los fondos/tamaños permitidos para la app.
+- Confirmación de los fondos/tamaños permitidos para la app y aprobación de la duración/intensidad de la animación.
+- Confirmación de la selección curada de señalética y premios antes de usar estos assets en producción.
 - Confirmar licencia y redistribución de las fuentes Groupe y Next Sphere.
 - Recibir contenidos oficiales (agenda, retos, mapa, aliados, mentores y anuncios).
 - Validar finalidad, permisos, retención y eliminación de los nombres de grupo antes de usar datos reales.
 - Confirmar estructura de datos y reglas de acceso con la organización antes de desplegarlas en su proyecto Firebase.
-- Validar en un plano oficial la posición de los cinco puntos del mapa.
+- Validar con la organización las coordenadas y datos operativos de las cinco sedes del mapa.
