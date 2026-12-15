@@ -9,6 +9,7 @@ import { theme } from '../theme';
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
     NextSphereBold: require('../../assets/fonts/NextSphere-Bold.otf'),
+    NextSphereRegular: require('../../assets/fonts/NextSphere-Regular.otf'),
     GroupeRegular: require('../../assets/fonts/Groupe-Regular.otf'),
     GroupeMedium: require('../../assets/fonts/Groupe-Medium.otf'),
   });

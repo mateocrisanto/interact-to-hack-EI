@@ -1,4 +1,4 @@
-import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { router, type Href } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppButton, Body, Label } from '../components/ui';
@@ -6,9 +6,15 @@ import { NoobyMascot } from '../components/NoobyMascot';
 import { theme } from '../theme';
 
 export default function SplashScreen() {
+  const { width } = useWindowDimensions();
+  const compact = width < 560;
+
   return (
     <SafeAreaView style={styles.safeArea}>
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentContainerStyle={[styles.content, compact && styles.contentCompact]}
+        showsVerticalScrollIndicator={false}
+      >
         <Image
           accessibilityElementsHidden
           importantForAccessibility="no"
@@ -22,13 +28,13 @@ export default function SplashScreen() {
           source={require('../../assets/brand/logo-i2h-v2.png')}
           style={styles.logo}
         />
-        <View style={styles.hero}>
-          <View style={styles.heroCopy}>
-            <Text style={styles.title}>INTERACT2HACK</Text>
+        <View style={[styles.hero, compact && styles.heroCompact]}>
+          <View style={[styles.heroCopy, compact && styles.heroCopyCompact]}>
+            <Text style={[styles.title, compact && styles.titleCompact]}>INTERACT2HACK</Text>
             <Text style={styles.date}>19 · 20 · 21 FEB 2027</Text>
             <Body muted>Campus Cumbayá · Universidad San Francisco de Quito</Body>
           </View>
-          <NoobyMascot size={148} />
+          <NoobyMascot size={compact ? 112 : 148} />
         </View>
         <Label tone="lime">NOOBY · MASCOTA ORIGINAL</Label>
         <View style={styles.actions}>
@@ -45,12 +51,12 @@ export default function SplashScreen() {
             variant="secondary"
           />
         </View>
-        <View style={styles.prizeCard}>
+        <View style={[styles.prizeCard, compact && styles.prizeCardCompact]}>
           <View style={styles.prizeCopy}>
             <Text style={styles.prizeLabel}>PREMIOS DEL EVENTO</Text>
             <Body muted>Construye, presenta y compite por reconocimientos.</Body>
           </View>
-          <View style={styles.prizeImages}>
+          <View style={[styles.prizeImages, compact && styles.prizeImagesCompact]}>
             <Image
               accessibilityLabel="Premio de primer lugar"
               resizeMode="contain"
@@ -65,7 +71,7 @@ export default function SplashScreen() {
             />
           </View>
         </View>
-        <View style={styles.institutional}>
+        <View style={[styles.institutional, compact && styles.institutionalCompact]}>
           <Image
             accessibilityLabel="Universidad San Francisco de Quito"
             resizeMode="contain"
@@ -90,6 +96,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: theme.spacing.xl,
     paddingTop: theme.spacing.l,
     paddingBottom: theme.spacing.xxl,
+  },
+  contentCompact: {
+    paddingHorizontal: theme.spacing.s,
   },
   cursor: {
     position: 'absolute',
@@ -117,12 +126,23 @@ const styles = StyleSheet.create({
     flex: 1,
     gap: theme.spacing.s,
   },
+  heroCopyCompact: {
+    width: '100%',
+    alignItems: 'center',
+  },
+  heroCompact: {
+    flexDirection: 'column',
+  },
   title: {
     color: theme.colors.text,
     fontFamily: theme.typography.display,
     fontSize: 34,
     lineHeight: 40,
     textAlign: 'center',
+  },
+  titleCompact: {
+    fontSize: 20,
+    lineHeight: 26,
   },
   date: {
     color: theme.colors.lime,
@@ -149,6 +169,10 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.surface,
     overflow: 'hidden',
   },
+  prizeCardCompact: {
+    flexDirection: 'column',
+    alignItems: 'stretch',
+  },
   prizeCopy: {
     flex: 1,
     gap: theme.spacing.s,
@@ -164,8 +188,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: theme.spacing.xs,
   },
+  prizeImagesCompact: {
+    width: '100%',
+  },
   prizeImage: {
-    width: 150,
+    flexGrow: 1,
+    flexBasis: 130,
+    maxWidth: 150,
     height: 96,
   },
   institutional: {
@@ -173,6 +202,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: theme.spacing.m,
+  },
+  institutionalCompact: {
+    flexWrap: 'wrap',
   },
   usfqLogo: {
     width: 112,

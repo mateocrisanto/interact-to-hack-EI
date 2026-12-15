@@ -29,7 +29,7 @@ export const theme = {
   touchTarget: 44,
   typography: {
     display: 'NextSphereBold',
-    body: 'GroupeMedium',
+    body: 'NextSphereRegular',
     label: 'GroupeMedium',
   },
 } as const;
