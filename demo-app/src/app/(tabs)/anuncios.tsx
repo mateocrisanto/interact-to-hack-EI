@@ -5,10 +5,10 @@ export default function AnnouncementsScreen() {
   const status = useEventContent();
 
   return (
-    <ScreenFrame status={status.mode} title="Anuncios">
+    <ScreenFrame title="Anuncios">
       <Body muted>Los avisos aparecerán cuando la organización publique contenido.</Body>
       {status.mode === 'loading' ? (
-        <StateMessage title="Cargando" message={status.message} />
+        <StateMessage loading title="Cargando" message={status.message} />
       ) : status.mode === 'error' ? (
         <StateMessage error title="No se pudieron cargar los anuncios" message={status.message} />
       ) : status.content.announcements.length === 0 ? (

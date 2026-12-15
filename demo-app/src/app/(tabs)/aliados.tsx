@@ -7,10 +7,10 @@ export default function AlliesScreen() {
   const status = useEventContent();
 
   return (
-    <ScreenFrame status={status.mode} title="Aliados">
+    <ScreenFrame title="Aliados">
       <Heading>Auspiciantes</Heading>
       {status.mode === 'loading' ? (
-        <StateMessage title="Cargando" message={status.message} />
+        <StateMessage loading title="Cargando" message={status.message} />
       ) : status.mode === 'error' ? (
         <StateMessage error title="No se pudieron cargar los aliados" message={status.message} />
       ) : status.content.sponsors.length === 0 ? (

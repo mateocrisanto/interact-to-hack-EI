@@ -28,7 +28,7 @@ export function EventContentProvider({ children }: PropsWithChildren) {
       return {
         mode: 'demo',
         content: demoContent,
-        message: 'MODO DEMO · Contenido de muestra; no es información oficial.',
+        message: 'Contenido de muestra; no es información oficial.',
       };
     }
 
@@ -43,7 +43,7 @@ export function EventContentProvider({ children }: PropsWithChildren) {
     setStatus((current) => {
       if (current.mode !== 'demo') return current;
 
-      const message = 'MODO DEMO · Cambios locales; no se publicaron en Firebase.';
+      const message = 'Cambios locales disponibles solo en esta sesión.';
       switch (update.section) {
         case 'agenda':
           return { ...current, content: { ...current.content, agenda: update.rows }, message };
@@ -86,7 +86,7 @@ export function EventContentProvider({ children }: PropsWithChildren) {
         setStatus({
           mode: 'connected',
           content: parsed.value,
-          message: 'FIRESTORE · Contenido leído del documento events/i2h2027.',
+          message: 'Contenido del evento disponible.',
         });
       },
       (error) => {

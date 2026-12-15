@@ -1,21 +1,33 @@
 import type { PropsWithChildren } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { theme } from '../theme';
-import type { ContentStatus } from '../providers/EventContentProvider';
+import { NoobyMascot } from './NoobyMascot';
 
 type ScreenFrameProps = PropsWithChildren<{
   title: string;
-  status: ContentStatus['mode'] | 'local';
   showProfile?: boolean;
 }>;
 
-export function ScreenFrame({ title, status, showProfile = true, children }: ScreenFrameProps) {
+export function ScreenFrame({ title, showProfile = true, children }: ScreenFrameProps) {
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
       <View style={styles.screen}>
+        <Image
+          accessibilityElementsHidden
+          importantForAccessibility="no"
+          resizeMode="contain"
+          source={require('../../assets/brand/cursor-original.png')}
+          style={styles.decorCursor}
+        />
         <View style={styles.header}>
+          <Image
+            accessibilityLabel="Logo de Interact2Hack"
+            resizeMode="contain"
+            source={require('../../assets/brand/logo-i2h-v2.png')}
+            style={styles.headerLogo}
+          />
           <Text accessibilityRole="header" style={styles.title}>
             {title}
           </Text>
@@ -30,43 +42,24 @@ export function ScreenFrame({ title, status, showProfile = true, children }: Scr
             </Pressable>
           ) : null}
         </View>
-        <StatusBanner mode={status} />
         <ScrollView
           contentContainerStyle={styles.content}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
           {children}
+          <View style={styles.brandFooter}>
+            <Image
+              accessibilityLabel="Universidad San Francisco de Quito"
+              resizeMode="contain"
+              source={require('../../assets/brand/iconosusfq.png')}
+              style={styles.footerLogo}
+            />
+            <Text style={styles.footerText}>INTERACT2HACK · USFQ</Text>
+          </View>
         </ScrollView>
       </View>
     </SafeAreaView>
-  );
-}
-
-export function StatusBanner({ mode }: { mode: ContentStatus['mode'] | 'local' }) {
-  const label =
-    mode === 'local'
-      ? 'MAPA ESQUEMÁTICO · Ubicaciones relativas no verificadas.'
-      : mode === 'demo'
-        ? 'MODO DEMO · Contenido de muestra; no es información oficial.'
-        : mode === 'connected'
-          ? 'FIRESTORE · Contenido cargado desde el proyecto configurado.'
-          : mode === 'error'
-            ? 'ERROR · No se pudo cargar el contenido.'
-            : 'CARGANDO · Consultando el contenido del evento.';
-
-  const color =
-    mode === 'error'
-      ? theme.colors.error
-      : mode === 'connected'
-        ? theme.colors.lime
-        : mode === 'local'
-          ? theme.colors.purple
-          : theme.colors.warning;
-  return (
-    <View accessibilityRole="alert" style={[styles.statusBanner, { borderColor: color }]}>
-      <Text style={[styles.statusText, { color }]}>{label}</Text>
-    </View>
   );
 }
 
@@ -164,13 +157,16 @@ export function StateMessage({
   title,
   message,
   error = false,
+  loading = false,
 }: {
   title: string;
   message: string;
   error?: boolean;
+  loading?: boolean;
 }) {
   return (
     <Card error={error}>
+      {loading ? <NoobyMascot size={72} variant="loading" /> : null}
       <Heading>{title}</Heading>
       <Body muted>{message}</Body>
     </Card>
@@ -186,6 +182,15 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: theme.colors.background,
   },
+  decorCursor: {
+    position: 'absolute',
+    top: 42,
+    right: -28,
+    width: 116,
+    height: 116,
+    opacity: 0.1,
+    transform: [{ rotate: '-12deg' }],
+  },
   header: {
     minHeight: 64,
     paddingHorizontal: theme.spacing.l,
@@ -194,10 +199,14 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: theme.spacing.m,
   },
+  headerLogo: {
+    width: 76,
+    height: 44,
+  },
   title: {
     flex: 1,
     color: theme.colors.text,
-    fontWeight: '700',
+    fontFamily: theme.typography.display,
     fontSize: 28,
     lineHeight: 34,
   },
@@ -213,26 +222,34 @@ const styles = StyleSheet.create({
   },
   profileButtonText: {
     color: theme.colors.text,
-    fontWeight: '700',
+    fontFamily: theme.typography.body,
     fontSize: 13,
-  },
-  statusBanner: {
-    marginHorizontal: theme.spacing.l,
-    marginBottom: theme.spacing.m,
-    padding: theme.spacing.s,
-    borderWidth: 1,
-    borderRadius: theme.radius.control,
-    backgroundColor: theme.colors.surface,
-  },
-  statusText: {
-    fontWeight: '700',
-    fontSize: 12,
-    lineHeight: 18,
   },
   content: {
     paddingHorizontal: theme.spacing.l,
     paddingBottom: theme.spacing.xxl,
     gap: theme.spacing.m,
+  },
+  brandFooter: {
+    minHeight: 72,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: theme.spacing.m,
+    marginTop: theme.spacing.l,
+    paddingTop: theme.spacing.l,
+    borderTopWidth: 1,
+    borderTopColor: theme.colors.border,
+  },
+  footerLogo: {
+    width: 96,
+    height: 44,
+  },
+  footerText: {
+    color: theme.colors.muted,
+    fontFamily: theme.typography.label,
+    fontSize: 11,
+    letterSpacing: 1,
   },
   button: {
     minHeight: theme.touchTarget,
@@ -258,12 +275,12 @@ const styles = StyleSheet.create({
   },
   primaryButtonText: {
     color: theme.colors.surface,
-    fontWeight: '700',
+    fontFamily: theme.typography.body,
     fontSize: 16,
   },
   secondaryButtonText: {
     color: theme.colors.text,
-    fontWeight: '700',
+    fontFamily: theme.typography.body,
     fontSize: 16,
   },
   field: {
@@ -271,7 +288,7 @@ const styles = StyleSheet.create({
   },
   fieldLabel: {
     color: theme.colors.text,
-    fontWeight: '700',
+    fontFamily: theme.typography.label,
     fontSize: 14,
   },
   input: {
@@ -282,6 +299,7 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.control,
     backgroundColor: theme.colors.surface,
     color: theme.colors.text,
+    fontFamily: theme.typography.body,
     fontSize: 16,
   },
   multilineInput: {
@@ -304,12 +322,13 @@ const styles = StyleSheet.create({
   },
   heading: {
     color: theme.colors.text,
-    fontWeight: '700',
+    fontFamily: theme.typography.display,
     fontSize: 18,
     lineHeight: 24,
   },
   body: {
     color: theme.colors.text,
+    fontFamily: theme.typography.body,
     fontSize: 16,
     lineHeight: 24,
   },
@@ -323,7 +342,7 @@ const styles = StyleSheet.create({
     paddingVertical: theme.spacing.xs,
     borderWidth: 1,
     borderRadius: theme.radius.pill,
-    fontWeight: '700',
+    fontFamily: theme.typography.label,
     fontSize: 12,
     lineHeight: 16,
   },

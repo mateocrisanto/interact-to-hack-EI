@@ -17,7 +17,7 @@ export default function MainTabsLayout() {
           backgroundColor: theme.colors.elevated,
         },
         tabBarLabelStyle: {
-          fontWeight: '700',
+          fontFamily: theme.typography.body,
           fontSize: 11,
         },
       }}

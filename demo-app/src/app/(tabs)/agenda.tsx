@@ -7,10 +7,10 @@ export default function AgendaScreen() {
   const status = useEventContent();
 
   return (
-    <ScreenFrame status={status.mode} title="Agenda">
+    <ScreenFrame title="Agenda">
       <Body muted>Consulta la programación cuando la organización la publique.</Body>
       {status.mode === 'loading' ? (
-        <StateMessage title="Cargando" message={status.message} />
+        <StateMessage loading title="Cargando" message={status.message} />
       ) : status.mode === 'error' ? (
         <StateMessage error title="No se pudo cargar la agenda" message={status.message} />
       ) : status.content.agenda.length === 0 ? (

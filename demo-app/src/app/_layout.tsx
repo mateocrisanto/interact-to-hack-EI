@@ -1,16 +1,26 @@
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { EventContentProvider } from '../providers/EventContentProvider';
+import { NoobyMascot } from '../components/NoobyMascot';
 import { theme } from '../theme';
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
-    NextSphere: require('../../assets/fonts/NextSphere-ExtraBold.otf'),
+    NextSphereBold: require('../../assets/fonts/NextSphere-Bold.otf'),
+    GroupeRegular: require('../../assets/fonts/Groupe-Regular.otf'),
+    GroupeMedium: require('../../assets/fonts/Groupe-Medium.otf'),
   });
 
   if (fontError) throw fontError;
-  if (!fontsLoaded) return null;
+  if (!fontsLoaded) {
+    return (
+      <SafeAreaView style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.colors.background }}>
+        <NoobyMascot size={96} variant="loading" />
+      </SafeAreaView>
+    );
+  }
 
   return (
     <EventContentProvider>
